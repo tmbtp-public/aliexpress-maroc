@@ -3,19 +3,6 @@
  "label": "Samsung Galaxy S26 Ultra 256 Go",
  "offers": [
   {
-   "merchant": "Jumia",
-   "url": "https://www.jumia.ma/samsung-smartphone-galaxy-s26-ultra-android-256gb-privacy-display-galaxy-ai-ai-camera-super-fast-charging-3.0-durable-battery-2026-black-68103300.html",
-   "http": 200,
-   "name": "Samsung Smartphone Galaxy S26 Ultra,  Android , 256GB, Privacy Display, Galaxy AI, AI Camera, Super Fast Charging 3.0, Durable Battery, 2026, Black",
-   "price": 12298.0,
-   "currency": "MAD",
-   "stock": "En stock",
-   "seller": "shopRadi",
-   "price_before": 13999.0,
-   "read_at": "2026-12-10 01:19",
-   "ok": true
-  },
-  {
    "merchant": "eZone",
    "url": "https://ezone.ma/produit/samsung-galaxy-s26-ultra-prix-maroc-ttc-12go-256go",
    "http": 200,
@@ -30,5 +17,6 @@
   }
  ],
  "collected_at": "2026-12-10 01:19",
- "collected_date": "2026-12-10"
+ "collected_date": "2026-12-10",
+ "note": "Instantane historique. Les offres Jumia ont ete retirees de cette copie publiee le 10 decembre 2026 : les conditions d'utilisation de Jumia interdisent la collecte automatisee de ses donnees. Les fichiers bruts restent dans l'historique git du depot."
 }
