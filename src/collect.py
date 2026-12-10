@@ -439,6 +439,27 @@ SKUS = {k: dict(v, offers=[o for o in v['offers'] if o['merchant'] not in EXCLUD
         for k, v in SKUS.items()}
 SKUS = {k: v for k, v in SKUS.items() if v['offers']}
 
+SKUS.update({
+    'pixel-10-pro-128go': {
+        'label': 'Google Pixel 10 Pro 128 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/google-pixel-10-pro-128go/', 'rule': 'jsonld'},
+        ],
+    },
+    'pixel-10-pro-256go': {
+        'label': 'Google Pixel 10 Pro 256 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/google-pixel-10-pro-256go/', 'rule': 'jsonld'},
+        ],
+    },
+    'pixel-10-pro-xl-256go': {
+        'label': 'Google Pixel 10 Pro XL 256 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/google-pixel-10-pro-xl-256go/', 'rule': 'jsonld'},
+        ],
+    },
+})
+
 
 class TLSError(Exception):
     pass
