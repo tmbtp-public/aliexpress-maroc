@@ -55,6 +55,58 @@ SKUS = {
             {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-smartphone-galaxy-a57-5g-256gb-8-ram-awesome-gray-68093133.html', 'rule': 'jsonld'},
         ],
     },
+    'iphone-17-256go': {
+        'label': 'iPhone 17 256 Go',
+        'offers': [
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-17-256-go-8-go-ram-63-puce-a19-couleur-brume-ios-48-mpx-67559446.html', 'rule': 'jsonld'},
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-17-prix-maroc-ttc-256go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-17-pro-512go': {
+        'label': 'iPhone 17 Pro 512 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-17-pro/', 'rule': 'aymen_variant', 'variant': '512GB'},
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-17-pro-512gb-orange-cosmique-smartphone-5g-lte-ip68-a19-pro-hexa-core-ecran-super-retina-xdr-oled-6.3-pouces-1206-x-2622-nfcbluetooth-6-ios-26-neuf-67405499.html', 'rule': 'jsonld'},
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-17-pro-prix-maroc-ttc-512go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-17-pro-max-512go': {
+        'label': 'iPhone 17 Pro Max 512 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-17-pro-max/', 'rule': 'aymen_variant', 'variant': '512GB'},
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-17-pro-max-prix-maroc-ttc-512go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-18-pro-512go': {
+        'label': 'iPhone 18 Pro 512 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-18-pro/', 'rule': 'aymen_variant', 'variant': '512GB'},
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-18-pro-512gb-argent-silver-neuf-68325209.html', 'rule': 'jsonld'},
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-18-pro-prix-maroc-ttc-512-go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-18-pro-max-512go': {
+        'label': 'iPhone 18 Pro Max 512 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-18-pro-max/', 'rule': 'aymen_variant', 'variant': '512GB'},
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-18-pro-max-512gb-argent-silver-neuf-68325486.html', 'rule': 'jsonld'},
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-18-pro-max-prix-maroc-ttc-512go', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-s26-256go': {
+        'label': 'Samsung Galaxy S26 256 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/samsung-galaxy-s26-256go/', 'rule': 'aymen_variant', 'variant': '256GB'},
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-galaxy-s26-63-12gb-ram-256-gb-rom-sky-blue-67758537.html', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-a57-128go': {
+        'label': 'Samsung Galaxy A57 128 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/samsung-galaxy-a57-8go-128go/', 'rule': 'aymen_variant', 'variant': '128GB'},
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-galaxy-a57-5g-128gb-8gb-ram-neuf-gris-68443472.html', 'rule': 'jsonld'},
+        ],
+    },
 }
 
 
