@@ -1,0 +1,117 @@
+{
+ "iphone-18-pro-256go": {
+  "label": "iPhone 18 Pro 256 Go",
+  "offers": [
+   {
+    "merchant": "Aymen Store",
+    "url": "https://aymenstore.com/produit/iphone-18-pro/",
+    "rule": "aymen_variant",
+    "variant": "256GB"
+   },
+   {
+    "merchant": "Jumia",
+    "url": "https://www.jumia.ma/apple-iphone-18-pro-256-go-63-12-go-ram-puce-a20-pro-noir-ios-68489653.html",
+    "rule": "jsonld"
+   },
+   {
+    "merchant": "eZone",
+    "url": "https://ezone.ma/produit/iphone-18-pro-prix-maroc-ttc-256-go",
+    "rule": "jsonld"
+   }
+  ]
+ },
+ "iphone-18-pro-max-256go": {
+  "label": "iPhone 18 Pro Max 256 Go",
+  "offers": [
+   {
+    "merchant": "Aymen Store",
+    "url": "https://aymenstore.com/produit/iphone-18-pro-max/",
+    "rule": "aymen_variant",
+    "variant": "256GB"
+   },
+   {
+    "merchant": "Jumia",
+    "url": "https://www.jumia.ma/apple-iphone-18-pro-max-256gb-noir-black-neuf-68308530.html",
+    "rule": "jsonld"
+   },
+   {
+    "merchant": "eZone",
+    "url": "https://ezone.ma/produit/iphone-18-pro-max-prix-maroc-ttc-256go",
+    "rule": "jsonld"
+   }
+  ]
+ },
+ "iphone-17-pro-max-256go": {
+  "label": "iPhone 17 Pro Max 256 Go",
+  "offers": [
+   {
+    "merchant": "Aymen Store",
+    "url": "https://aymenstore.com/produit/iphone-17-pro-max/",
+    "rule": "aymen_variant",
+    "variant": "256GB"
+   },
+   {
+    "merchant": "Jumia",
+    "url": "https://www.jumia.ma/apple-iphone-17-pro-max-256gb-bleu-intense-smartphone-5g-lte-ip68-dual-sim-a19-pro-hexa-core-ecran-super-retina-xdr-oled-6.9-inch-1320-x-2868-nfcbluetooth-6-ios-26-neuf-67400696.html",
+    "rule": "jsonld"
+   },
+   {
+    "merchant": "eZone",
+    "url": "https://ezone.ma/produit/iphone-17-pro-max-prix-maroc-ttc-256go",
+    "rule": "jsonld"
+   }
+  ]
+ },
+ "iphone-17-pro-256go": {
+  "label": "iPhone 17 Pro 256 Go",
+  "offers": [
+   {
+    "merchant": "Aymen Store",
+    "url": "https://aymenstore.com/produit/iphone-17-pro/",
+    "rule": "aymen_variant",
+    "variant": "256GB"
+   },
+   {
+    "merchant": "Jumia",
+    "url": "https://www.jumia.ma/apple-iphone-17-pro-256gb-silver-67917496.html",
+    "rule": "jsonld"
+   },
+   {
+    "merchant": "eZone",
+    "url": "https://ezone.ma/produit/iphone-17-pro-prix-maroc-ttc-256go",
+    "rule": "jsonld"
+   }
+  ]
+ },
+ "galaxy-s26-ultra-256go": {
+  "label": "Samsung Galaxy S26 Ultra 256 Go",
+  "offers": [
+   {
+    "merchant": "Jumia",
+    "url": "https://www.jumia.ma/samsung-smartphone-galaxy-s26-ultra-android-256gb-privacy-display-galaxy-ai-ai-camera-super-fast-charging-3.0-durable-battery-2026-black-68103300.html",
+    "rule": "jsonld"
+   },
+   {
+    "merchant": "eZone",
+    "url": "https://ezone.ma/produit/samsung-galaxy-s26-ultra-prix-maroc-ttc-12go-256go",
+    "rule": "jsonld"
+   }
+  ]
+ },
+ "galaxy-a57-256go": {
+  "label": "Samsung Galaxy A57 256 Go",
+  "offers": [
+   {
+    "merchant": "Aymen Store",
+    "url": "https://aymenstore.com/produit/samsung-galaxy-a57-8go-256go",
+    "rule": "aymen_variant",
+    "variant": "256GB"
+   },
+   {
+    "merchant": "Jumia",
+    "url": "https://www.jumia.ma/samsung-smartphone-galaxy-a57-5g-256gb-8-ram-awesome-gray-68093133.html",
+    "rule": "jsonld"
+   }
+  ]
+ }
+}
