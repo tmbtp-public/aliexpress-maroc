@@ -3,14 +3,14 @@ P5 = []
 
 P5.append(dict(slug="comparateur-ecouteurs",
  title="Comparateur d'écouteurs sans fil : prix relevés à la main",
- desc="Comparateur d'écouteurs sans fil au Maroc : prix relevés chez Jumia et sur AliExpress, avec la date de chaque relevé et la méthode de mise à jour.",
+ desc="Comparateur d'écouteurs sans fil au Maroc : prix AliExpress relevés à la main, datés, avec la méthode de mise à jour et ce qui reste à vérifier.",
  h1="Comparateur d'écouteurs : prix datés, pas de fausse promesse",
  body="""
-<p>Cette page compare des prix d'écouteurs sans fil chez deux magasins, Jumia et AliExpress. Chaque prix porte la date à laquelle il a été relevé et le magasin d'où il vient. Aucun prix n'est affiché sans date, et aucun prix n'est calculé ou estimé.</p>
+<p>Cette page relevait les prix d'écouteurs sans fil chez deux magasins, Jumia et AliExpress. Les lignes Jumia ont été retirées le 10 décembre 2026 : les conditions d'utilisation de Jumia interdisent la collecte automatisée de ses données, et nous ne publions pas ses prix tant que la question n'est pas réglée avec eux. Il ne reste donc que les prix AliExpress, chacun daté. Chaque prix porte la date à laquelle il a été relevé et le magasin d'où il vient. Aucun prix n'est affiché sans date, et aucun prix n'est calculé ou estimé.</p>
 
 <div class="note"><p><b>Ce que cette page ne fait pas encore.</b> Les prix sont relevés à la main, magasin par magasin. Il n'y a pas encore de flux de produits automatique : AliExpress en propose un via le programme d'affiliation, Jumia n'en documente aucun. Tant que ce flux n'est pas en place, un comparateur automatique donnerait des prix périmés sans le dire. Nous préférons publier peu de lignes, datées, plutôt qu'un tableau complet et faux.</p></div>
 
-<h2>Les prix relevés le 10 décembre 2026</h2>
+<h2>Les prix AliExpress relevés le 10 décembre 2026</h2>
 <p>Relevé effectué le 10 décembre 2026 vers 00h50, heure du Maroc, sur les pages publiques des deux magasins. Les prix sont ceux affichés, en dirhams, avant frais de livraison éventuels et avant taxes à l'importation.</p>
 <table>
 <tr><th>Modèle</th><th>Magasin</th><th>Prix affiché</th><th>Livraison</th><th>Relevé le</th><th>À vérifier</th></tr>
@@ -20,16 +20,10 @@ P5.append(dict(slug="comparateur-ecouteurs",
 <tr><td>Xiaomi Redmi Buds 6</td><td>AliExpress</td><td>430,49 DH</td><td>Affichée à la commande</td><td>10/12/2026</td><td>Version chinoise ou internationale</td></tr>
 <tr><td>Xiaomi Redmi Buds 7S</td><td>AliExpress</td><td>394,52 DH</td><td>Affichée à la commande</td><td>10/12/2026</td><td>Version chinoise ou internationale</td></tr>
 <tr><td>OPPO Enco Air5 Pro</td><td>AliExpress</td><td>536,21 DH</td><td>Affichée à la commande</td><td>10/12/2026</td><td>Garantie réelle au Maroc</td></tr>
-<tr><td>Xiaomi Redmi Buds 8 Lite</td><td>Jumia</td><td>239,00 à 357,99 Dhs selon le vendeur</td><td>Livraison Jumia, gratuite en point relais dès 149 Dhs</td><td>10/12/2026</td><td>Vendeur et état du stock</td></tr>
-<tr><td>Xiaomi Redmi Buds 4 Lite</td><td>Jumia</td><td>350,00 Dhs</td><td>Livraison Jumia</td><td>10/12/2026</td><td>Modèle plus ancien, prix à comparer</td></tr>
-<tr><td>Oraimo, écouteurs sans fil avec boîtier</td><td>Jumia</td><td>229,00 Dhs</td><td>Livraison Jumia</td><td>10/12/2026</td><td>Référence exacte du modèle</td></tr>
-<tr><td>Black Shark T24</td><td>Jumia</td><td>300,00 Dhs</td><td>Livraison Jumia</td><td>10/12/2026</td><td>Garantie du vendeur</td></tr>
-<tr><td>Iron IR-170</td><td>Jumia</td><td>210,00 Dhs</td><td>Livraison Jumia</td><td>10/12/2026</td><td>Fiche technique complète</td></tr>
-<tr><td>TWS X37, boîtier lumineux</td><td>Jumia</td><td>125,00 Dhs</td><td>Livraison Jumia</td><td>10/12/2026</td><td>Autonomie réelle, avis datés</td></tr>
 </table>
 
 <h2>Pourquoi il n'y a pas encore de face-à-face</h2>
-<p>Un comparateur honnête compare le même produit dans deux magasins. Au moment de ce relevé, ce face-à-face est presque impossible : les deux catalogues ne se recoupent que très peu sur les écouteurs. Jumia vend surtout des marques locales, du générique et quelques références Xiaomi ou OPPO ; AliExpress vend des dizaines de vendeurs pour un même modèle, avec des noms de variantes qui changent d'une annonce à l'autre. Un « Redmi Buds 8 Lite » chez Jumia et un « Redmi Buds 8 Youth Edition Lite » sur AliExpress ne sont pas forcément le même produit, et les mettre côte à côte donnerait une comparaison fausse.</p>
+<p>Un comparateur honnête compare le même produit dans deux magasins. Au moment de ce relevé, ce face-à-face est presque impossible : les catalogues ne se recoupent que très peu sur les écouteurs. AliExpress vend des dizaines de vendeurs pour un même modèle, avec des noms de variantes qui changent d'une annonce à l'autre. Un « Redmi Buds 8 Lite » et un « Redmi Buds 8 Youth Edition Lite » ne sont pas forcément le même produit, et les mettre côte à côte donnerait une comparaison fausse.</p>
 <p>Nous publions donc les prix par magasin, datés, en attendant de pouvoir apparier les références de façon fiable. C'est moins spectaculaire qu'un tableau de comparaison, mais chaque ligne est vérifiable.</p>
 
 <h2>Comment ces prix sont tenus à jour</h2>
@@ -47,7 +41,7 @@ P5.append(dict(slug="comparateur-ecouteurs",
 <li><b>AliExpress, via Admitad :</b> le programme annonce un flux de produits, présenté comme le catalogue AliExpress avec prix et liens, fait pour les sites de comparaison. Il n'est accessible qu'après création d'un compte et acceptation dans le programme.</li>
 <li><b>Jumia :</b> aucun flux de produits ni interface de programmation pour les affiliés n'est documenté publiquement. Les outils annoncés par Jumia pour ses affiliés sont les liens suivis et les codes de réduction. Les prix Jumia resteront donc relevés à la main.</li>
 </ul>
-<p>Quand le flux AliExpress sera actif, cette page pourra afficher un vrai face-à-face sur les modèles présents dans les deux magasins, avec la date du flux en haut de tableau. Jumia restera la partie manuelle, clairement signalée.</p>
+<p>Quand le flux AliExpress sera actif et qu'un second marchand autorisera la lecture automatique de ses fiches, cette page pourra afficher un vrai face-à-face sur les modèles présents chez les deux, avec la date du flux en haut de tableau. Jumia restera la partie manuelle, clairement signalée.</p>
 
 <h2>Liens et indépendance</h2>
 <p>Cette page ne contient aujourd'hui aucun lien d'affiliation : aucun programme n'est encore actif. Quand ils le seront, les liens seront signalés, et le prix affiché restera celui du magasin, sans commission ajoutée. La méthode complète est décrite sur la page <a href="/affiliation.html">transparence et contact</a>.</p>
