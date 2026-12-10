@@ -74,17 +74,35 @@ METHOD = """
 </ol>
 """
 
+PROMISE_ROWS = {
+    'Aymen Store': ('Garantie officielle 1 an (mention « garantie officielle Apple 1 an » lue sur sa fiche iPhone)',
+                    '1 à 3 jours partout au Maroc, gratuite dès 1 000 DH',
+                    'Paiement à la livraison, commande aussi par WhatsApp',
+                    'Boutique à Souk Ennajd, Casablanca'),
+    'Jumia': ('1 an de garantie internationale annoncée sur la fiche (vendeur tiers)',
+              'Frais affichés sur la fiche, à partir de 10 DH en point relais, gratuité selon le panier ; retour gratuit sous 7 jours',
+              'Non détaillé sur la fiche produit',
+              'Pas de boutique : livraison et points relais'),
+    'eZone': ('12 mois de garantie fabricant, retour 7 jours, remboursement sous 14 jours',
+              '24 à 48 h partout au Maroc, gratuite dès 2 000 DH',
+              'Paiement à la livraison, espèces partout, carte à Casablanca',
+              'Pas de boutique : livraison à domicile'),
+}
+
+
+def promise_table(merchants=None):
+    names = merchants or list(PROMISE_ROWS)
+    rows = '\n'.join('<tr><td><b>%s</b></td>%s</tr>' % (m, ''.join('<td>%s</td>' % c for c in PROMISE_ROWS[m]))
+                      for m in names if m in PROMISE_ROWS)
+    return ('<div style="overflow-x:auto">\n<table>\n'
+            '<tr><th>Marchand</th><th>Garantie annoncée</th><th>Livraison</th><th>Paiement</th><th>Boutique</th></tr>\n'
+            '%s\n</table>\n</div>' % rows)
+
+
 PROMISES = """
 <h2>Ce que chaque marchand promet, d'après sa propre page</h2>
 <p>À ces prix, ce n'est pas l'écart de quelques centaines de dirhams qui décide, mais ce que chaque boutique s'engage à faire après le paiement. Ces lignes reprennent ce que chaque marchand écrit lui-même sur son site, sans ajout de notre part.</p>
-<div style="overflow-x:auto">
-<table>
-<tr><th>Marchand</th><th>Garantie annoncée</th><th>Livraison</th><th>Paiement</th><th>Boutique</th></tr>
-<tr><td><b>Aymen Store</b></td><td>Garantie officielle 1 an (mention « garantie officielle Apple 1 an » lue sur sa fiche iPhone)</td><td>1 à 3 jours partout au Maroc, gratuite dès 1 000 DH</td><td>Paiement à la livraison, commande aussi par WhatsApp</td><td>Boutique à Souk Ennajd, Casablanca</td></tr>
-<tr><td><b>Jumia</b></td><td>1 an de garantie internationale annoncée sur la fiche (vendeur tiers)</td><td>Frais affichés sur la fiche, à partir de 10 DH en point relais, gratuité selon le panier ; retour gratuit sous 7 jours</td><td>Non détaillé sur la fiche produit</td><td>Pas de boutique : livraison et points relais</td></tr>
-<tr><td><b>eZone</b></td><td>12 mois de garantie fabricant, retour 7 jours, remboursement sous 14 jours</td><td>24 à 48 h partout au Maroc, gratuite dès 2 000 DH</td><td>Paiement à la livraison, espèces partout, carte à Casablanca</td><td>Pas de boutique : livraison à domicile</td></tr>
-</table>
-</div>
+""" + promise_table() + """
 <p class="small mut">Sources, relevées le 10 décembre 2026 : pages produit d'<a href="https://aymenstore.com/produit/iphone-18-pro/" rel="nofollow noopener">Aymen Store</a>, fiche <a href="https://www.jumia.ma/apple-iphone-18-pro-256-go-63-12-go-ram-puce-a20-pro-noir-ios-68489653.html" rel="nofollow noopener">Jumia</a>, pages <a href="https://ezone.ma/livraison" rel="nofollow noopener">livraison</a> et <a href="https://ezone.ma/garantie-ezone" rel="nofollow noopener">garantie</a> d'eZone. Ces engagements peuvent changer : la page du marchand fait foi.</p>
 """
 
@@ -223,6 +241,9 @@ index_body = """
 <li><b>Trois marchands, pas trente.</b> Aymen Store, Jumia et eZone : les seuls qui publient des prix lisibles et laissent passer un robot identifié. Electroplanet, Marjane, iStyle et ElectroMall sont écartés, sans contournement.</li>
 <li><b>Aucun modèle de remplacement.</b> Si un marchand n'a pas le modèle exact, sa ligne est absente et c'est écrit sur la page du modèle.</li>
 </ul>
+<h2>Les modèles qu'un seul marchand vend</h2>
+<p>Certains modèles ne sont vendus que par un seul des trois marchands. Ils ne figurent pas dans le tableau ci-dessus, parce qu'une page à un seul prix ne compare rien. Ils ont leur propre section, <a href="/prix-un-seul-marchand.html">prix constatés chez un seul marchand</a> : même méthode, même date, même heure de relevé, mais un prix attribué sans comparaison.</p>
+
 <p>La méthode complète est rappelée en bas de chaque page produit. Pour comprendre les frais qui s'ajoutent à un achat en ligne au Maroc, voir la page <a href="/douane-aliexpress-maroc.html">douane</a>.</p>
 """ % dict(idx_rows=idx_rows, n=len(idx))
 
