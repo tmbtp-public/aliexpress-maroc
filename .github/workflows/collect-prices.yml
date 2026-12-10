@@ -1,0 +1,78 @@
+name: Releve des prix (comparateur telephones)
+
+# Un relevé par jour, une seule lecture par fiche produit.
+# 07:00 UTC = 08:00 a Casablanca (hiver comme ete, le Maroc est a UTC+1).
+on:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: price-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Relever les prix et reconstruire le site
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/build
+          mkdir -p /tmp/build
+          cp src/*.py /tmp/build/
+          cp -r prices /tmp/build/prices
+          cd /tmp/build
+          python3 collect.py
+          python3 run.py
+          python3 ci_check.py fresh /tmp/build/prices
+
+      - name: Copier les pages generees a la racine du depot
+        run: |
+          set -euo pipefail
+          cp /tmp/build/dist/*.html "$GITHUB_WORKSPACE"/
+          cp /tmp/build/dist/style.css "$GITHUB_WORKSPACE"/
+          cp /tmp/build/dist/sitemap.xml "$GITHUB_WORKSPACE"/
+          cp /tmp/build/dist/robots.txt "$GITHUB_WORKSPACE"/
+          cp /tmp/build/dist/CNAME "$GITHUB_WORKSPACE"/
+          mkdir -p prices
+          cp /tmp/build/prices/*.json prices/
+          if [ -d /tmp/build/prices/history ]; then
+            mkdir -p prices/history
+            cp -r /tmp/build/prices/history/. prices/history/
+          fi
+
+      - name: Commit et push des instantanes
+        run: |
+          set -euo pipefail
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "aucun changement a publier"
+          else
+            git commit -m "prix: releve du $(date -u +%F)"
+            git push
+          fi
+
+      - name: Verifier les pages publiees
+        run: |
+          set -euo pipefail
+          TODAY=$(date -u +%F)
+          for i in 1 2 3 4 5 6 7 8; do
+            sleep 30
+            if python3 src/ci_check.py live "$TODAY"; then
+              echo "pages en ligne avec le releve du $TODAY"
+              exit 0
+            fi
+            echo "tentative $i : le site n'a pas encore le releve du jour"
+          done
+          echo "ECHEC: le site ne publie pas le releve du jour apres 4 minutes"
+          exit 1
