@@ -44,12 +44,10 @@ it from here.
 The collection, rebuild and publish run **inside the repository**, on a schedule, with no personal
 credential:
 
-- Workflow source: `src/workflow/collect-prices.yml` in this repo. It has to be copied to
-  `.github/workflows/collect-prices.yml` to become active: the token used to publish this site has the
-  `repo` scope only, and GitHub refuses to create files under `.github/workflows/` with a token that lacks
-  the `workflow` scope. Either add the `workflow` scope to that token, or paste the file once in the GitHub
-  UI (Add file -> Create new file -> path `.github/workflows/collect-prices.yml`, content copied from
-  `src/workflow/collect-prices.yml`).
+- Workflow source: `src/workflow/collect-prices.yml` is the readable copy. The active file is
+  `.github/workflows/collect-prices.yml` (workflow id `447721407`), installed on 10 December 2026 through
+  the GitHub web UI. Editing the active file from the browser is the supported way to change it; a personal
+  token with the `workflow` scope is not needed and none should be created.
 - Runs page: `https://github.com/tmbtp-public/aliexpress-maroc/actions/workflows/collect-prices.yml`
 - Schedule: `0 7 * * *` UTC = **08:00 Casablanca** (Morocco is UTC+1 all year).
 - Credential: the repository's own `GITHUB_TOKEN` with `permissions: contents: write`. No personal
@@ -96,7 +94,9 @@ python3 run.py            # prints "pages: N" and "broken internal links: []"
 
 Publishing by hand (`python3 push_all.py`) needs a GitHub token with `contents:write` in
 `/tmp/token_raw.txt`. That is for a human/agent bootstrap only: the daily job must not depend on it, and
-no personal token belongs in the repo or in the workflow.
+no personal token belongs in the repo or in the workflow. As of 10 December 2026 that token is revoked, so
+publishing happens either through the workflow or through the browser (see "How to relaunch the daily run
+by hand").
 
 ## The same-day guard
 
@@ -116,7 +116,7 @@ snapshots and reads nothing.
 ## What "clean" looks like
 
 - `collect.py` prints a JSON block per model, every offer with `"ok": true` and a price.
-- `run.py` prints `pages: 24` (or more, as models are added) and `broken internal links: []`.
+- `run.py` prints `pages: 86` (or more, as models are added) and `broken internal links: []`.
 - `push_all.py` prints `ok N err 0`.
 - Every live page shows the day's date and an hour next to each price, and the index lists the models
   with the cheapest price and the merchant.
@@ -208,48 +208,72 @@ le prix de depart. Le prix exact de votre configuration vous est confirme sur Wh
 That is exactly why a single displayed price is never attributed to a capacity: the merchant says himself
 that it is only a starting price.
 
-## State at handover (10 December 2026)
+## State at handover (10 December 2026, 09:00 UTC)
 
-Written for an agent that can only read and report.
+Written for an agent that can read and report, and that may have the browser but no token.
 
 **What is live**
 
-- Site: http://aliexpress.tmbtpstudio.com (GitHub Pages, repo `tmbtp-public/aliexpress-maroc`, `main`, root `/`).
-- 83 pages: 15 comparison pages (`/comparateur-<sku>.html`, two merchants each), 49 single-merchant price
-  pages (`/prix-<sku>.html`), the section index `/prix-un-seul-marchand.html`, the comparator index
-  `/comparateur-telephones.html`, the guides, and this file. `sitemap.xml` carries 83 URLs.
+- Site: https://aliexpress.tmbtpstudio.com (GitHub Pages, repo `tmbtp-public/aliexpress-maroc`, branch
+  `main`, folder `/`). HTTPS is enforced: `http://` answers a 301 to `https://`. Certificate issued on
+  10 December 2026 by Let's Encrypt, `CN = aliexpress.tmbtpstudio.com`, valid to 10 March 2027.
+- 86 pages: 17 comparison pages (15 that compare two merchants, plus the comparator index and the
+  single-merchant index), 52 single-merchant price pages, the guides, and this file. `sitemap.xml` carries
+  86 URLs.
 - Two merchants only: Aymen Store and eZone. Jumia was withdrawn on 10 December 2026 (see above).
-- `src/collect.py` holds 64 models. One HTTP request per product page per run (in-memory cache per URL).
-- Daily collection: `.github/workflows/collect-prices.yml`, id `447721407`, cron `0 7 * * *` (07:00 UTC),
-  also `workflow_dispatch`, publishing with the repository's own `GITHUB_TOKEN`.
+- `src/collect.py` holds 67 models; 64 of them have at least one offer. One HTTP request per product page
+  per run.
+- Daily collection: `.github/workflows/collect-prices.yml`, id `447721407`, cron `0 7 * * *` (07:00 UTC =
+  08:00 Casablanca), plus `workflow_dispatch`. It publishes with the repository's own `GITHUB_TOKEN`.
 
-**What is unfinished**
+**The two facts about the schedule, kept separate**
 
-1. Three models have no price because Aymen Store timed out during the night of 9-10 December:
-   `pixel-10-pro-128go`, `pixel-10-pro-256go`, `pixel-10-pro-xl-256go`. Retry on another day, one page at
-   a time, 15-20 seconds apart. If Aymen Store times out again, stop for the day.
-2. No HTTPS certificate has been issued for the domain yet; the site answers on http. Check it without any
-   credential: `curl -sI https://aliexpress.tmbtpstudio.com/` and
-   `echo | openssl s_client -connect aliexpress.tmbtpstudio.com:443 -servername aliexpress.tmbtpstudio.com 2>/dev/null | openssl x509 -noout -subject`.
-   `CN = *.github.io` means GitHub has not issued the custom-domain certificate; `CN = aliexpress.tmbtpstudio.com`
-   means it has. Enforcing HTTPS needs an authenticated Pages API call; report instead of forcing.
-3. Models read and deliberately not published, because no price could be attributed to the exact capacity
-   or no merchant published one: iPhone 15, 15 Plus, 14, 14 Plus (single starting price, no capacity
-   selector), iPhone 15 Pro, 15 Pro Max, 14 Pro, Galaxy S25, Galaxy S24 Ultra (no price published),
-   iPhone 17 Pro Max 2 To (eZone returns 0, out of stock). Not bugs: the capacity rule is the point.
-4. The classic GitHub token used for the 9-10 December uploads was revoked at handover. `push_all.py` will
-   fail with `PUTFAIL ... 401`; the workflow's own token is what publishes now.
+1. *Does the workflow run end to end when it is launched by hand?* This is what the runs page answers. The
+   first hand launch on 10 December at 08:54 UTC failed at `python3 run.py` because `src/part7.py` was
+   missing from the repository; the file was added at 09:01 UTC and the launch was repeated. A run that
+   ends green has collected, rebuilt, committed, waited for Pages and confirmed the live page carries
+   today's date.
+2. *Does the cron fire on its own?* Only the clock proves this. The workflow was created on 10 December at
+   00:30 UTC; at 09:05 UTC the only runs were the hand launches, so nothing was proven yet. GitHub can take
+   a while to start honouring a new schedule. Check at 07:30 UTC the next morning: if no run with event
+   `schedule` exists for that morning, the schedule is not working, and the fix is to re-register the file
+   from the browser (open `.github/workflows/collect-prices.yml`, change one character, commit to `main`)
+   and watch the following morning. Never add a personal token for this.
 
-**Exact steps for the three Pixel retries**
+**How to relaunch the daily run by hand, without a token**
+
+1. Open `https://github.com/tmbtp-public/aliexpress-maroc/actions/workflows/collect-prices.yml` in the cloud
+   browser, signed in as `tmbtp-public`.
+2. Click **Run workflow** on the right, leave "Use workflow from: main", then click the green **Run workflow**
+   in the dialog. The page answers "Workflow run was successfully requested."
+3. The run needs about 3 minutes to collect and rebuild, then up to 4 more minutes waiting for the Pages
+   build and the live check. Green means the live site carries today's snapshot.
+4. Nothing to revoke afterwards: the commit is made with the repository's `GITHUB_TOKEN`, not with a
+   personal credential.
+
+**What is unfinished, and the traps already met**
+
+1. `src/part7.py` was missing from the repository, so every workflow run died at `python3 run.py` with
+   `FileNotFoundError: 'part7.py'`. Added on 10 December 2026 at 09:01 UTC, byte-identical to the local
+   copy. Watch the first run after it.
+2. The repository's `prices/` folder held only 13 snapshots, so a workflow run re-reads the other ~54
+   models. Nothing is wrong with the prices, but a second run on the same day reads those product pages a
+   second time, which the one-request-per-product-per-day rule exists to avoid. A green run commits every
+   snapshot under `prices/`, so this heals itself on the first successful run.
+3. Models read and deliberately not published, because no price can be attributed to the exact capacity or
+   no merchant publishes one: iPhone 15, 15 Plus, 14, 14 Plus, iPhone 15 Pro, 15 Pro Max, 14 Pro, Galaxy S25,
+   Galaxy S24 Ultra, iPhone 17 Pro Max 2 To. Not bugs: the capacity rule is the point.
+4. The classic GitHub token used for the 9-10 December uploads was revoked on 10 December at 08:40 UTC;
+   `GET /user` with it returns 401. `push_all.py` cannot publish any more. Publishing is the workflow or the
+   browser, nothing else.
+
+**Reading one model again by hand**
 
 ```
-cd /tmp/site
-python3 -c "import json;p='expand2_state.json';s=json.load(open(p));[s.pop(k,None) for k in ['pixel-10-pro-128go','pixel-10-pro-256go','pixel-10-pro-xl-256go']];json.dump(s,open(p,'w'),indent=1)"
-python3 -u expand2.py 60
-python3 assemble2.py
-rm -f dist/*.html && python3 run.py
-python3 push_all.py
+cd /tmp/build            # scratch copy: src/*.py and prices/ side by side
+python3 collect.py <sku> --force
 ```
 
-A model that times out stays `DROP` in `expand2_state.json` and nothing is published. That is the correct
-outcome, not a failure to work around.
+`--force` is only for a snapshot that failed earlier that day, never to refresh a good price. Publishing
+that single snapshot needs a credential the repository does not have any more: the workflow skips models
+already read that day, so the honest route is to let the next morning's run publish it.
