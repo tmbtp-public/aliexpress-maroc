@@ -9,6 +9,21 @@ def api(path, method='GET', body=None):
                  'Content-Type':'application/json','User-Agent':'instinct'})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
+# sync the working sources into dist/src so the repo copy is never stale
+import shutil
+SRC = os.path.dirname(os.path.abspath(__file__))
+os.makedirs(os.path.join(root, 'src'), exist_ok=True)
+for f in ['build.py','run.py','push_all.py','ci_check.py','part1.py','part2.py','part3a.py','part3b.py','part5.py','part6.py','collect.py']:
+    s = os.path.join(SRC, f)
+    t = os.path.join(root, 'src', f)
+    if os.path.exists(s) and os.path.abspath(s) != os.path.abspath(t):
+        shutil.copy2(s, t)
+os.makedirs(os.path.join(root, 'src', 'workflow'), exist_ok=True)
+w = os.path.join(SRC, 'dist', 'src', 'workflow', 'collect-prices.yml')
+wt = os.path.join(root, 'src', 'workflow', 'collect-prices.yml')
+if os.path.exists(w) and os.path.abspath(w) != os.path.abspath(wt):
+    shutil.copy2(w, wt)
+
 files=[]
 for dirpath,_,fs in os.walk(root):
     for f in fs:
