@@ -7,6 +7,8 @@ SITE = {
     "base": "https://aliexpress.tmbtpstudio.com",
 }
 
+MITGO = '<meta name="mitgo-verification" content="4c6125c0-e429-4571-8c62-7504318bca75">'
+
 NAV = [("/", "Accueil"),
        ("/guide-aliexpress-maroc.html", "Guide complet"),
        ("/douane-aliexpress-maroc.html", "Douane"),
@@ -63,6 +65,7 @@ def page(slug, title, desc, h1, body, extra_head=""):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canon}">
+{mitgo}
 <link rel="stylesheet" href="/style.css">
 {extra}<script data-goatcounter="https://tmbtpstudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head><body>
@@ -73,6 +76,7 @@ def page(slug, title, desc, h1, body, extra_head=""):
 <footer><div class="w"><p>{name}, {tag}. Guides écrits pour les acheteurs au Maroc. <a href="/affiliation.html">Transparence et contact</a>.</p></div></footer>
 </body></html>
 """.format(title=html.escape(title), desc=html.escape(desc), canon=canon, extra=extra_head,
+           mitgo=MITGO,
            name=SITE["name"], tag=SITE["tag"], nav=nav, h1=h1, body=body)
     return doc
 
