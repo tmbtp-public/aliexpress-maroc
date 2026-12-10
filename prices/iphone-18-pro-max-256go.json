@@ -13,7 +13,7 @@
    "stock": "En stock · livraison en 1 à 3 jours",
    "name": "iPhone 18 Pro Max",
    "ld_aggregate": "fourchette 17500-33000",
-   "read_at": "2026-12-10 01:08",
+   "read_at": "2026-12-10 01:18",
    "ok": true
   },
   {
@@ -26,7 +26,7 @@
    "stock": "En stock",
    "seller": "JYTOUS",
    "price_before": 26000.0,
-   "read_at": "2026-12-10 01:08",
+   "read_at": "2026-12-10 01:18",
    "ok": true
   },
   {
@@ -38,10 +38,10 @@
    "currency": "MAD",
    "stock": "En stock",
    "seller": null,
-   "read_at": "2026-12-10 01:08",
+   "read_at": "2026-12-10 01:18",
    "ok": true
   }
  ],
- "collected_at": "2026-12-10 01:08",
+ "collected_at": "2026-12-10 01:18",
  "collected_date": "2026-12-10"
 }
