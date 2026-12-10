@@ -1,7 +1,7 @@
 name: Releve des prix (comparateur telephones)
 
 # Un relevé par jour, une seule lecture par fiche produit.
-# 07:00 UTC = 08:00 a Casablanca (hiver comme ete, le Maroc est a UTC+1).
+# 07:00 UTC. L'heure du Maroc est UTC+1 (UTC+0 pendant le ramadan): le releve tombe vers 08h00 ou 07h00, heure locale.
 on:
   schedule:
     - cron: '0 7 * * *'
