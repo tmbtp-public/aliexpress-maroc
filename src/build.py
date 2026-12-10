@@ -13,7 +13,8 @@ NAV = [("/", "Accueil"),
        ("/livraison-aliexpress-maroc.html", "Livraison"),
        ("/payer-aliexpress-maroc.html", "Paiement"),
        ("/comparateur-ecouteurs.html", "Écouteurs"),
-       ("/comparateur-telephones.html", "Prix téléphones")]
+       ("/comparateur-telephones.html", "Prix téléphones"),
+       ("/prix-un-seul-marchand.html", "Prix constatés")]
 
 CSS = """*{box-sizing:border-box}
 :root{--fg:#1b1b1f;--mut:#5b5b66;--bg:#fff;--line:#e6e6ec;--accent:#c2410c;--soft:#faf7f4}
