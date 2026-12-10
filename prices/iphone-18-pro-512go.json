@@ -17,19 +17,6 @@
    "ok": true
   },
   {
-   "merchant": "Jumia",
-   "url": "https://www.jumia.ma/apple-iphone-18-pro-512gb-argent-silver-neuf-68325209.html",
-   "http": 200,
-   "name": "Apple iPhone 18 Pro - 512GB - Argent / Silver - Neuf",
-   "price": 21500.0,
-   "currency": "MAD",
-   "stock": "En stock",
-   "seller": "JYTOUS",
-   "price_before": 23799.0,
-   "read_at": "2026-12-10 01:31",
-   "ok": true
-  },
-  {
    "merchant": "eZone",
    "url": "https://ezone.ma/produit/iphone-18-pro-prix-maroc-ttc-512-go",
    "http": 200,
@@ -44,5 +31,6 @@
   }
  ],
  "collected_at": "2026-12-10 01:31",
- "collected_date": "2026-12-10"
+ "collected_date": "2026-12-10",
+ "note": "Instantane historique. Les offres Jumia ont ete retirees de cette copie publiee le 10 decembre 2026 : les conditions d'utilisation de Jumia interdisent la collecte automatisee de ses donnees. Les fichiers bruts restent dans l'historique git du depot."
 }
