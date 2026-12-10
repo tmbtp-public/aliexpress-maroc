@@ -6,7 +6,7 @@ import json, os, re, ssl, sys, time, datetime, zoneinfo, urllib.request, urllib.
 UA = {'User-Agent': 'TMBTP-PriceBot/1.0 (+https://aliexpress.tmbtpstudio.com/contact.html)'}
 CTX = ssl.create_default_context()  # verification TLS active : pas de desactivation, jamais
 TZ = zoneinfo.ZoneInfo('Africa/Casablanca')
-SNAP = '/tmp/site/prices'
+SNAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prices')
 
 SKUS = {
     'iphone-18-pro-256go': {
@@ -197,10 +197,32 @@ def collect(sku_key):
     return out
 
 
+def already_collected_today(key):
+    """Garde-fou: une seule lecture par fiche produit et par jour."""
+    path = os.path.join(SNAP, key + '.json')
+    if not os.path.exists(path):
+        return None
+    try:
+        prev = json.load(open(path, encoding='utf-8'))
+    except Exception:
+        return None
+    today = datetime.datetime.now(TZ).strftime('%Y-%m-%d')
+    return prev if prev.get('collected_date') == today else None
+
+
 if __name__ == '__main__':
     os.makedirs(SNAP, exist_ok=True)
-    keys = sys.argv[1:] or list(SKUS)
+    force = '--force' in sys.argv
+    keys = [a for a in sys.argv[1:] if not a.startswith('--')] or list(SKUS)
     for k in keys:
+        prev = already_collected_today(k)
+        if prev and not force:
+            print('SKIP %s: deja releve aujourd hui (%s), une seule lecture par jour. --force pour refaire.'
+                  % (k, prev.get('collected_at')))
+            continue
+        if prev and force:
+            print('FORCE %s: releve deja fait aujourd hui a %s, nouvelle lecture demandee explicitement.'
+                  % (k, prev.get('collected_at')))
         data = collect(k)
         with open(os.path.join(SNAP, k + '.json'), 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
