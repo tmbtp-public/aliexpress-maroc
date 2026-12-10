@@ -33,9 +33,12 @@ def fr_num(v):
     return ent + out + (',' + dec if dec else '')
 
 
+PRICES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prices')
+
+
 def load_all():
     out = []
-    for f in sorted(glob.glob('/tmp/site/prices/*.json')):
+    for f in sorted(glob.glob(os.path.join(PRICES_DIR, '*.json'))):
         out.append(json.load(open(f, encoding='utf-8')))
     return out
 
@@ -71,6 +74,20 @@ METHOD = """
 </ol>
 """
 
+PROMISES = """
+<h2>Ce que chaque marchand promet, d'après sa propre page</h2>
+<p>À ces prix, ce n'est pas l'écart de quelques centaines de dirhams qui décide, mais ce que chaque boutique s'engage à faire après le paiement. Ces lignes reprennent ce que chaque marchand écrit lui-même sur son site, sans ajout de notre part.</p>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Marchand</th><th>Garantie annoncée</th><th>Livraison</th><th>Paiement</th><th>Boutique</th></tr>
+<tr><td><b>Aymen Store</b></td><td>Garantie officielle Apple 1 an</td><td>1 à 3 jours partout au Maroc, gratuite dès 1 000 DH</td><td>Paiement à la livraison, commande aussi par WhatsApp</td><td>Boutique à Souk Ennajd, Casablanca</td></tr>
+<tr><td><b>Jumia</b></td><td>1 an de garantie internationale annoncée sur la fiche (vendeur tiers)</td><td>Frais affichés sur la fiche, à partir de 10 DH en point relais, gratuité selon le panier ; retour gratuit sous 7 jours</td><td>Non détaillé sur la fiche produit</td><td>Pas de boutique : livraison et points relais</td></tr>
+<tr><td><b>eZone</b></td><td>12 mois de garantie fabricant, retour 7 jours, remboursement sous 14 jours</td><td>24 à 48 h partout au Maroc, gratuite dès 2 000 DH</td><td>Paiement à la livraison, espèces partout, carte à Casablanca</td><td>Pas de boutique : livraison à domicile</td></tr>
+</table>
+</div>
+<p class="small mut">Sources, relevées le 10 décembre 2026 : pages produit d'<a href="https://aymenstore.com/produit/iphone-18-pro/" rel="nofollow noopener">Aymen Store</a>, fiche <a href="https://www.jumia.ma/apple-iphone-18-pro-256-go-63-12-go-ram-puce-a20-pro-noir-ios-68489653.html" rel="nofollow noopener">Jumia</a>, pages <a href="https://ezone.ma/livraison" rel="nofollow noopener">livraison</a> et <a href="https://ezone.ma/garantie-ezone" rel="nofollow noopener">garantie</a> d'eZone. Ces engagements peuvent changer : la page du marchand fait foi.</p>
+"""
+
 NOT_INCLUDED = """
 <h2>Ce que ces prix ne comprennent pas</h2>
 <ul>
@@ -95,6 +112,13 @@ def product_page(d):
     spread = dear['price'] - cheap['price']
     pct = spread / cheap['price'] * 100
     missing = [m for m in ('Aymen Store', 'Jumia', 'eZone') if m not in [o['merchant'] for o in offers]]
+    tls_dropped = sorted(set(o['merchant'] for o in d['offers'] if o.get('dropped') == 'tls'))
+    tls_note = ''
+    if tls_dropped:
+        tls_note = ('<p><b>Marchand écarté pour certificat TLS non vérifiable : %s.</b> La lecture se fait avec une '
+                    'vérification TLS normale. Un certificat invalide fait retirer le marchand, comme un blocage '
+                    'robots : la ligne est absente plutôt que remplie avec un prix dont on ne peut pas prouver '
+                    "l'origine.</p>" % ', '.join(tls_dropped))
     rows = '\n'.join(row(o) for o in offers)
 
     if missing:
@@ -135,6 +159,8 @@ def product_page(d):
 <p>Le prix le plus bas relevé est de <b>%(cheap_price)s DH</b> chez <b>%(cheap_m)s</b>. Le plus haut est de <b>%(dear_price)s DH</b> chez <b>%(dear_m)s</b>. L'écart est de <b>%(spread)s DH</b>, soit <b>%(pct_fr)s %%</b> du prix le plus bas, pour un téléphone identique : même modèle, même capacité, neuf.</p>
 <p>%(mid)s</p>
 %(flag)s
+%(tls_note)s
+%(promises)s
 %(not_included)s
 %(method)s
 
@@ -149,7 +175,7 @@ def product_page(d):
            cheap_price=fr_num(cheap['price']), cheap_m=cheap['merchant'],
            dear_price=fr_num(dear['price']), dear_m=dear['merchant'],
            spread=fr_num(spread), pct_fr=('%.1f' % pct).replace('.', ','),
-           mid=mid, flag=flag, not_included=NOT_INCLUDED, method=METHOD)
+           mid=mid, flag=flag, tls_note=tls_note, promises=PROMISES, not_included=NOT_INCLUDED, method=METHOD)
 
     slug = 'comparateur-' + d['sku']
     return dict(slug=slug,
