@@ -181,58 +181,75 @@ why, the new index URL, and anything a human should look at (an unusually wide s
 started blocking, a model that disappeared from a merchant's catalogue). Do not report a run as clean
 unless the checks under "What clean looks like" all passed.
 
-## State at handover (10 December 2026, 02h00 Casablanca)
+## Merchant terms: what each one actually says
 
-Written for an agent that can only read and report. Nothing here needs a credential.
+A robots.txt file is not permission to collect and republish prices. These are the clauses we checked on
+10 December 2026, read on the merchant's own site.
+
+**Jumia: withdrawn.** `pay.jumia.ma/cms/customers-terms-and-conditions.html` forbids, in its list of
+prohibited conduct: "mener des activites de collecte de donnees systematiques ou automatisees (y compris,
+sans limitation, le grattage, l'exploration de donnees, l'extraction de donnees et la collecte de donnees)
+sur ou en relation avec notre site Web sans notre consentement ecrit expres", and separately "acceder a
+notre site Web ou interagir autrement avec lui a l'aide de tout robot, araignee ou tout autre moyen
+automatise, sauf a des fins d'indexation des moteurs de recherche". robots.txt is honoured separately and
+does not grant that written consent. Jumia is out of the collector (`EXCLUDED_MERCHANTS` in `collect.py`,
+plus the offers removed from `SKUS`) and out of the site. The raw snapshots stay in git history; the copies
+published under `/prices/` had their Jumia offers stripped and carry a note saying so.
+
+**eZone: kept.** `https://ezone.ma/cgv` has 11 articles (objet, produits et prix, commande, paiement,
+livraison, garantie, droit de retour, responsabilite, donnees personnelles, litiges, contact) and no clause
+on automated access, data collection or reuse of its content. Nothing forbids reading a product page and
+quoting its published price. Re-read this file before adding any new collection.
+
+**Aymen Store: kept.** `https://aymenstore.com/conditions-generales` is a customer FAQ (order, cancellation,
+configuration, delivery, payment) with no clause on automated access or reuse either. It does say something
+our rule already respects: "Pour les produits proposes en plusieurs capacites ou puces, le prix affiche est
+le prix de depart. Le prix exact de votre configuration vous est confirme sur WhatsApp avant la livraison."
+That is exactly why a single displayed price is never attributed to a capacity: the merchant says himself
+that it is only a starting price.
+
+## State at handover (10 December 2026)
+
+Written for an agent that can only read and report.
 
 **What is live**
 
-- Site: http://aliexpress.tmbtpstudio.com (GitHub Pages, repo `tmbtp-public/aliexpress-maroc`, branch `main`, root `/`).
-- 86 pages: 26 comparison pages (`/comparateur-<sku>.html`) where at least two merchants carry the model,
-  41 single-merchant price pages (`/prix-<sku>.html`), the section index `/prix-un-seul-marchand.html`,
-  the comparator index `/comparateur-telephones.html`, the existing guides, and `/RUNBOOK.md`.
-- `sitemap.xml` carries 86 URLs. All prices are dated 10 December 2026, read between 01h18 and 02h45 Casablanca.
+- Site: http://aliexpress.tmbtpstudio.com (GitHub Pages, repo `tmbtp-public/aliexpress-maroc`, `main`, root `/`).
+- 83 pages: 15 comparison pages (`/comparateur-<sku>.html`, two merchants each), 49 single-merchant price
+  pages (`/prix-<sku>.html`), the section index `/prix-un-seul-marchand.html`, the comparator index
+  `/comparateur-telephones.html`, the guides, and this file. `sitemap.xml` carries 83 URLs.
+- Two merchants only: Aymen Store and eZone. Jumia was withdrawn on 10 December 2026 (see above).
+- `src/collect.py` holds 64 models. One HTTP request per product page per run (in-memory cache per URL).
 - Daily collection: `.github/workflows/collect-prices.yml`, id `447721407`, cron `0 7 * * *` (07:00 UTC),
-  also `workflow_dispatch`. It runs `src/collect.py`, rebuilds and pushes with the repository's own
-  `GITHUB_TOKEN` (`permissions: contents: write`). No personal token is used by the workflow.
-- `src/collect.py` holds 67 models in `SKUS`. One HTTP request per product page per run: a page shared by
-  several capacities (Aymen Store) is fetched once and cached in memory for the run.
+  also `workflow_dispatch`, publishing with the repository's own `GITHUB_TOKEN`.
 
 **What is unfinished**
 
-1. Three models never got a price because Aymen Store began timing out after roughly forty reads on the
-   night of 9-10 December: `pixel-10-pro-128go`, `pixel-10-pro-256go`, `pixel-10-pro-xl-256go`.
-   Retry them on a later day, one page at a time, with 15-20 seconds between reads. If Aymen Store times
-   out again, stop for the day; do not loop. A merchant that starts refusing us is the case the drop rule
-   exists for.
-2. No HTTPS certificate has been issued for `aliexpress.tmbtpstudio.com` yet. The site answers on http only.
-   The certificate has to be checked without any credential:
-   `curl -sI https://aliexpress.tmbtpstudio.com/` answers even without a valid certificate for the domain,
-   and `echo | openssl s_client -connect aliexpress.tmbtpstudio.com:443 -servername aliexpress.tmbtpstudio.com 2>/dev/null | openssl x509 -noout -subject`
-   prints the certificate actually served. `CN = *.github.io` means GitHub has not issued the custom-domain
-   certificate yet; `CN = aliexpress.tmbtpstudio.com` means it has. DNS is correct (CNAME to
-   `tmbtp-public.github.io`) and the domain's CAA record allows `letsencrypt.org`, so nothing is wrong on
-   our side: wait, then report. Turning on "Enforce HTTPS" needs an authenticated call to the Pages API;
-   an agent that cannot authenticate should report the certificate and leave the switch alone.
-3. Seventeen candidate models were read and deliberately not published, because no price could be
-   attributed to the exact capacity, or because no merchant published a price at all:
-   iPhone 15 / 15 Plus / 14 / 14 Plus (single displayed price, no capacity selector on the Aymen page),
-   iPhone 15 Pro / 15 Pro Max / 14 Pro / 14 Plus, Galaxy S25, Galaxy S24 Ultra (no price published),
-   iPhone 17 Pro Max 2 To (eZone returns 0, out of stock), and the three Pixel models above.
-   They are not bugs: the rule is that a price is never attributed to a capacity it does not belong to.
-4. The classic GitHub token used for tonight's uploads was revoked at handover. `push_all.py` therefore
-   fails with `PUTFAIL ... 401` and must not be used; the workflow's own token is what publishes now.
+1. Three models have no price because Aymen Store timed out during the night of 9-10 December:
+   `pixel-10-pro-128go`, `pixel-10-pro-256go`, `pixel-10-pro-xl-256go`. Retry on another day, one page at
+   a time, 15-20 seconds apart. If Aymen Store times out again, stop for the day.
+2. No HTTPS certificate has been issued for the domain yet; the site answers on http. Check it without any
+   credential: `curl -sI https://aliexpress.tmbtpstudio.com/` and
+   `echo | openssl s_client -connect aliexpress.tmbtpstudio.com:443 -servername aliexpress.tmbtpstudio.com 2>/dev/null | openssl x509 -noout -subject`.
+   `CN = *.github.io` means GitHub has not issued the custom-domain certificate; `CN = aliexpress.tmbtpstudio.com`
+   means it has. Enforcing HTTPS needs an authenticated Pages API call; report instead of forcing.
+3. Models read and deliberately not published, because no price could be attributed to the exact capacity
+   or no merchant published one: iPhone 15, 15 Plus, 14, 14 Plus (single starting price, no capacity
+   selector), iPhone 15 Pro, 15 Pro Max, 14 Pro, Galaxy S25, Galaxy S24 Ultra (no price published),
+   iPhone 17 Pro Max 2 To (eZone returns 0, out of stock). Not bugs: the capacity rule is the point.
+4. The classic GitHub token used for the 9-10 December uploads was revoked at handover. `push_all.py` will
+   fail with `PUTFAIL ... 401`; the workflow's own token is what publishes now.
 
-**Exact steps for the three Pixel retries** (only on a day when a merchant read is allowed)
+**Exact steps for the three Pixel retries**
 
 ```
 cd /tmp/site
 python3 -c "import json;p='expand2_state.json';s=json.load(open(p));[s.pop(k,None) for k in ['pixel-10-pro-128go','pixel-10-pro-256go','pixel-10-pro-xl-256go']];json.dump(s,open(p,'w'),indent=1)"
-python3 -u expand2.py 60     # reads them one by one; a timeout leaves the model DROP
-python3 assemble2.py         # writes the snapshot and adds the model to SKUS in collect.py
-python3 run.py               # rebuilds dist/, checks internal links
-python3 push_all.py          # needs a token with contents:write in /tmp/token_raw.txt
+python3 -u expand2.py 60
+python3 assemble2.py
+rm -f dist/*.html && python3 run.py
+python3 push_all.py
 ```
 
-If Aymen Store times out, the model stays `DROP` in `expand2_state.json` and nothing is published:
-that is the correct outcome, not a failure to work around.
+A model that times out stays `DROP` in `expand2_state.json` and nothing is published. That is the correct
+outcome, not a failure to work around.
