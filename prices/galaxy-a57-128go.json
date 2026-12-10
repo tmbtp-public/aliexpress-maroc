@@ -13,20 +13,9 @@
    "name": "Samsung Galaxy A57 8Go 128Go",
    "read_at": "2026-12-10 01:31",
    "ok": true
-  },
-  {
-   "merchant": "Jumia",
-   "url": "https://www.jumia.ma/samsung-galaxy-a57-5g-128gb-8gb-ram-neuf-gris-68443472.html",
-   "http": 200,
-   "name": "Samsung Galaxy A57 5G - 128GB -8GB RAM NEUF GRIS",
-   "price": 4650.0,
-   "currency": "MAD",
-   "stock": "En stock",
-   "seller": "ELJADPHONE",
-   "read_at": "2026-12-10 01:31",
-   "ok": true
   }
  ],
  "collected_at": "2026-12-10 01:31",
- "collected_date": "2026-12-10"
+ "collected_date": "2026-12-10",
+ "note": "Instantane historique. Les offres Jumia ont ete retirees de cette copie publiee le 10 decembre 2026 : les conditions d'utilisation de Jumia interdisent la collecte automatisee de ses donnees. Les fichiers bruts restent dans l'historique git du depot."
 }
