@@ -1,0 +1,33 @@
+{
+ "sku": "iphone-17-256go",
+ "label": "iPhone 17 256 Go",
+ "offers": [
+  {
+   "merchant": "Jumia",
+   "url": "https://www.jumia.ma/apple-iphone-17-256-go-8-go-ram-63-puce-a19-couleur-brume-ios-48-mpx-67559446.html",
+   "http": 200,
+   "name": "Apple iPhone 17 256 Go 8 Go RAM 6,3\" Puce A19 Couleur Brume iOS 48 Mpx",
+   "price": 10640.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": "PHONE TECH",
+   "price_before": 11999.0,
+   "read_at": "2026-12-10 01:32",
+   "ok": true
+  },
+  {
+   "merchant": "eZone",
+   "url": "https://ezone.ma/produit/iphone-17-prix-maroc-ttc-256go",
+   "http": 200,
+   "name": "iPhone 17 256Go",
+   "price": 10690.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "read_at": "2026-12-10 01:32",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-10 01:32",
+ "collected_date": "2026-12-10"
+}
