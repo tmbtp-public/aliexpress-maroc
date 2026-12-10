@@ -1,0 +1,48 @@
+{
+ "sku": "iphone-17-pro-max-256go",
+ "label": "iPhone 17 Pro Max 256 Go",
+ "offers": [
+  {
+   "merchant": "Aymen Store",
+   "url": "https://aymenstore.com/produit/iphone-17-pro-max/",
+   "http": 200,
+   "variant_label": "256 Go",
+   "price": 13700.0,
+   "currency": "MAD",
+   "price_displayed": 14200.0,
+   "stock": "En stock · livraison en 1 à 3 jours",
+   "name": "iPhone 17 Pro Max",
+   "ld_aggregate": "fourchette 13700-19700",
+   "read_at": "2026-12-10 01:08",
+   "ok": true
+  },
+  {
+   "merchant": "Jumia",
+   "url": "https://www.jumia.ma/apple-iphone-17-pro-max-256gb-bleu-intense-smartphone-5g-lte-ip68-dual-sim-a19-pro-hexa-core-ecran-super-retina-xdr-oled-6.9-inch-1320-x-2868-nfcbluetooth-6-ios-26-neuf-67400696.html",
+   "http": 200,
+   "name": "Apple iPhone 17 Pro Max / 256GB / Bleu Intense / Smartphone 5G-LTE IP68 Dual SIM - A19 Pro Hexa-Core - Écran Super Retina XDR OLED 6.9-inch 1320 x",
+   "price": 15450.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": "JYTOUS",
+   "price_before": 18899.0,
+   "read_at": "2026-12-10 01:08",
+   "ok": true
+  },
+  {
+   "merchant": "eZone",
+   "url": "https://ezone.ma/produit/iphone-17-pro-max-prix-maroc-ttc-256go",
+   "http": 200,
+   "name": "iPhone 17 Pro Max 256Go",
+   "price": 14990.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "price_before": 16990.0,
+   "read_at": "2026-12-10 01:08",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-10 01:08",
+ "collected_date": "2026-12-10"
+}
