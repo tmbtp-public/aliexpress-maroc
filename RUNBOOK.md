@@ -32,6 +32,11 @@ it from here.
 5. **No substitution.** A page compares one exact model and capacity. If a merchant does not carry it,
    its row is absent and the page says so. Never fill the row with a different phone, capacity or condition.
 6. **No invented or estimated prices.** The number published is the number read, with the hour of the read.
+7. **TLS is verified, always.** `collect.py` uses `ssl.create_default_context()` with verification left on and
+   `check_hostname` untouched. There is no fallback that disables it. If a merchant's certificate cannot be
+   verified, the fetch raises `TLSError`, that merchant is dropped for the day (`"dropped": "tls"` in the
+   snapshot) and named on the model page next to the other dropped merchants. A price is only published when
+   it was read over a verified connection.
 
 ## Daily run (about 3 minutes)
 
@@ -93,6 +98,10 @@ If any of that is not true, **do not publish**: a page with a stale price presen
 than a page with yesterday's date on it.
 
 ## When a merchant breaks
+
+**A merchant's certificate stops verifying.** The offer is marked `"dropped": "tls"` and the page names it.
+Do not add `verify_mode=CERT_NONE` or `check_hostname=False` to get around it: drop the merchant instead and
+say so.
 
 **A merchant starts returning 403, a challenge page, or an empty page.**
 1. Check its robots.txt first (`curl -s https://<merchant>/robots.txt`).
