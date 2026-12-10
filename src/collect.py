@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """Collecte les prix d'un produit chez les marchands autorises (robots.txt OK).
 Une requete par URL, une fois par jour. Ecrit un instantane JSON date."""
-import json, os, re, ssl, sys, time, datetime, zoneinfo, urllib.request, html as H
+import json, os, re, ssl, sys, time, datetime, zoneinfo, urllib.request, urllib.error, html as H
 
 UA = {'User-Agent': 'TMBTP-PriceBot/1.0 (+https://aliexpress.tmbtpstudio.com/contact.html)'}
-CTX = ssl.create_default_context(); CTX.check_hostname = False; CTX.verify_mode = ssl.CERT_NONE
+CTX = ssl.create_default_context()  # verification TLS active : pas de desactivation, jamais
 TZ = zoneinfo.ZoneInfo('Africa/Casablanca')
 SNAP = '/tmp/site/prices'
 
@@ -58,8 +58,19 @@ SKUS = {
 }
 
 
+class TLSError(Exception):
+    pass
+
+
 def fetch(url):
-    r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40, context=CTX)
+    try:
+        r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40, context=CTX)
+    except ssl.SSLCertVerificationError as e:
+        raise TLSError('certificat TLS non verifiable: %s' % e.verify_message)
+    except urllib.error.URLError as e:
+        if isinstance(getattr(e, 'reason', None), ssl.SSLCertVerificationError):
+            raise TLSError('certificat TLS non verifiable: %s' % e.reason.verify_message)
+        raise
     return r.status, r.read().decode('utf-8', 'replace')
 
 
@@ -170,6 +181,11 @@ def collect(sku_key):
                 rec.update(parse_aymen_variant(html, o['variant']))
             rec['read_at'] = datetime.datetime.now(TZ).strftime('%Y-%m-%d %H:%M')
             rec['ok'] = rec.get('price') is not None
+        except TLSError as e:
+            rec['ok'] = False
+            rec['dropped'] = 'tls'
+            rec['error'] = str(e)[:200]
+            rec['read_at'] = datetime.datetime.now(TZ).strftime('%Y-%m-%d %H:%M')
         except Exception as e:
             rec['ok'] = False
             rec['error'] = str(e)[:200]
