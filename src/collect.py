@@ -13,7 +13,6 @@ SKUS = {
         'label': 'iPhone 18 Pro 256 Go',
         'offers': [
             {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-18-pro/', 'rule': 'aymen_variant', 'variant': '256GB'},
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-18-pro-256-go-63-12-go-ram-puce-a20-pro-noir-ios-68489653.html', 'rule': 'jsonld'},
             {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-18-pro-prix-maroc-ttc-256-go', 'rule': 'jsonld'},
         ],
     },
@@ -21,7 +20,6 @@ SKUS = {
         'label': 'iPhone 18 Pro Max 256 Go',
         'offers': [
             {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-18-pro-max/', 'rule': 'aymen_variant', 'variant': '256GB'},
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-18-pro-max-256gb-noir-black-neuf-68308530.html', 'rule': 'jsonld'},
             {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-18-pro-max-prix-maroc-ttc-256go', 'rule': 'jsonld'},
         ],
     },
@@ -29,7 +27,6 @@ SKUS = {
         'label': 'iPhone 17 Pro Max 256 Go',
         'offers': [
             {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-17-pro-max/', 'rule': 'aymen_variant', 'variant': '256GB'},
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-17-pro-max-256gb-bleu-intense-smartphone-5g-lte-ip68-dual-sim-a19-pro-hexa-core-ecran-super-retina-xdr-oled-6.9-inch-1320-x-2868-nfcbluetooth-6-ios-26-neuf-67400696.html', 'rule': 'jsonld'},
             {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-17-pro-max-prix-maroc-ttc-256go', 'rule': 'jsonld'},
         ],
     },
@@ -37,14 +34,12 @@ SKUS = {
         'label': 'iPhone 17 Pro 256 Go',
         'offers': [
             {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-17-pro/', 'rule': 'aymen_variant', 'variant': '256GB'},
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-17-pro-256gb-silver-67917496.html', 'rule': 'jsonld'},
             {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-17-pro-prix-maroc-ttc-256go', 'rule': 'jsonld'},
         ],
     },
     'galaxy-s26-ultra-256go': {
         'label': 'Samsung Galaxy S26 Ultra 256 Go',
         'offers': [
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-smartphone-galaxy-s26-ultra-android-256gb-privacy-display-galaxy-ai-ai-camera-super-fast-charging-3.0-durable-battery-2026-black-68103300.html', 'rule': 'jsonld'},
             {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-s26-ultra-prix-maroc-ttc-12go-256go', 'rule': 'jsonld'},
         ],
     },
@@ -52,13 +47,11 @@ SKUS = {
         'label': 'Samsung Galaxy A57 256 Go',
         'offers': [
             {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/samsung-galaxy-a57-8go-256go', 'rule': 'aymen_variant', 'variant': '256GB'},
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-smartphone-galaxy-a57-5g-256gb-8-ram-awesome-gray-68093133.html', 'rule': 'jsonld'},
         ],
     },
     'iphone-17-256go': {
         'label': 'iPhone 17 256 Go',
         'offers': [
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-17-256-go-8-go-ram-63-puce-a19-couleur-brume-ios-48-mpx-67559446.html', 'rule': 'jsonld'},
             {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-17-prix-maroc-ttc-256go', 'rule': 'jsonld'},
         ],
     },
@@ -66,7 +59,6 @@ SKUS = {
         'label': 'iPhone 17 Pro 512 Go',
         'offers': [
             {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-17-pro/', 'rule': 'aymen_variant', 'variant': '512GB'},
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-17-pro-512gb-orange-cosmique-smartphone-5g-lte-ip68-a19-pro-hexa-core-ecran-super-retina-xdr-oled-6.3-pouces-1206-x-2622-nfcbluetooth-6-ios-26-neuf-67405499.html', 'rule': 'jsonld'},
             {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-17-pro-prix-maroc-ttc-512go', 'rule': 'jsonld'},
         ],
     },
@@ -81,7 +73,6 @@ SKUS = {
         'label': 'iPhone 18 Pro 512 Go',
         'offers': [
             {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-18-pro/', 'rule': 'aymen_variant', 'variant': '512GB'},
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-18-pro-512gb-argent-silver-neuf-68325209.html', 'rule': 'jsonld'},
             {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-18-pro-prix-maroc-ttc-512-go', 'rule': 'jsonld'},
         ],
     },
@@ -89,7 +80,6 @@ SKUS = {
         'label': 'iPhone 18 Pro Max 512 Go',
         'offers': [
             {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-18-pro-max/', 'rule': 'aymen_variant', 'variant': '512GB'},
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-18-pro-max-512gb-argent-silver-neuf-68325486.html', 'rule': 'jsonld'},
             {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-18-pro-max-prix-maroc-ttc-512go', 'rule': 'jsonld'},
         ],
     },
@@ -97,14 +87,12 @@ SKUS = {
         'label': 'Samsung Galaxy S26 256 Go',
         'offers': [
             {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/samsung-galaxy-s26-256go/', 'rule': 'aymen_variant', 'variant': '256GB'},
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-galaxy-s26-63-12gb-ram-256-gb-rom-sky-blue-67758537.html', 'rule': 'jsonld'},
         ],
     },
     'galaxy-a57-128go': {
         'label': 'Samsung Galaxy A57 128 Go',
         'offers': [
             {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/samsung-galaxy-a57-8go-128go/', 'rule': 'aymen_variant', 'variant': '128GB'},
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-galaxy-a57-5g-128gb-8gb-ram-neuf-gris-68443472.html', 'rule': 'jsonld'},
         ],
     },
 
@@ -126,14 +114,12 @@ SKUS = {
         'label': 'iPhone Duo 512 Go',
         'offers': [
             {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-duo-prix-maroc-ttc-512-go', 'rule': 'jsonld'},
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-duo-512gb-ciel-nocturne-performance-elegance-et-grande-capacite-de-stockage-68449793.html', 'rule': 'jsonld'},
         ],
     },
     'iphone-17-pro-1to': {
         'label': 'iPhone 17 Pro 1 To',
         'offers': [
             {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-17-pro/', 'rule': 'jsonld'},
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-17-pro-1tb-argent-silver-a19-pro-hexa-core-6.3-inch-neuf-67755540.html', 'rule': 'jsonld'},
         ],
     },
     'iphone-17-pro-max-1to': {
@@ -141,7 +127,6 @@ SKUS = {
         'offers': [
             {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-17-pro-max/', 'rule': 'jsonld'},
             {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-17-pro-max-prix-maroc-ttc-1to', 'rule': 'jsonld'},
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-17-pro-max-1tb-bleu-intense-6.9-inch-neuf-67916430.html', 'rule': 'jsonld'},
         ],
     },
     'iphone-18-pro-1to': {
@@ -162,7 +147,6 @@ SKUS = {
         'label': 'iPhone 12 64 Go',
         'offers': [
             {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-12-64go/', 'rule': 'jsonld'},
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-12-6.1-64gb-4go-vert-41192045.html', 'rule': 'jsonld'},
         ],
     },
     'galaxy-s26-512go': {
@@ -183,21 +167,18 @@ SKUS = {
         'label': 'Samsung Galaxy S26 FE 256 Go',
         'offers': [
             {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-s26-fe-prix-maroc-8-go-256-go', 'rule': 'jsonld'},
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-galaxy-s26-fe-5g-8go-ram-256go-ecran-6.7-dynamic-amoled-2x-120hz-exynos-2500-camera-50mp-ois-zoom-optique-3x-4900mah-ip68-pistache-68594149.html', 'rule': 'jsonld'},
         ],
     },
     'galaxy-a07-64go': {
         'label': 'Samsung Galaxy A07 64 Go',
         'offers': [
             {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-a07-prix-maroc-ttc-4-go-64-go', 'rule': 'jsonld'},
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-galaxy-a07-64g-4g-ram-violet-68540387.html', 'rule': 'jsonld'},
         ],
     },
     'galaxy-a07-128go': {
         'label': 'Samsung Galaxy A07 128 Go',
         'offers': [
             {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-a07-prix-maroc-ttc-4-go-128-go', 'rule': 'jsonld'},
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-smartphone-galaxy-a07-4g-black-4gb-ram-128gb-storage-68075814.html', 'rule': 'jsonld'},
         ],
     },
 
@@ -360,19 +341,16 @@ SKUS = {
     'galaxy-s25-fe-256go': {
         'label': 'Samsung Galaxy S25 FE 256 Go',
         'offers': [
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-smartphone-galaxy-s25-fe-256gb-8gb-ram-68075659.html', 'rule': 'jsonld'},
         ],
     },
     'pixel-11-pro-256go': {
         'label': 'Google Pixel 11 Pro 256 Go',
         'offers': [
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/google-pixel-11-pro-5g-6.3-inch-160mm-256gb-fog-neuf-68331390.html', 'rule': 'jsonld'},
         ],
     },
     'galaxy-a37-256go': {
         'label': 'Samsung Galaxy A37 256 Go',
         'offers': [
-            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-galaxy-a37-5g-awesome-charcoal-8gb-ram-256gb-storage-6.7-inch-fhd-super-amoled-68253251.html', 'rule': 'jsonld'},
         ],
     },
     'pixel-10a-128go': {
@@ -449,6 +427,17 @@ SKUS = {
         ],
     },
 }
+
+# Jumia retire le 10 decembre 2026. Ses conditions d'utilisation
+# (pay.jumia.ma/cms/customers-terms-and-conditions.html) interdisent "des activites de collecte de
+# donnees systematiques ou automatisees (y compris ... le grattage, l'exploration de donnees,
+# l'extraction de donnees et la collecte de donnees)" sans accord ecrit expres, et interdisent
+# d'acceder au site "a l'aide de tout robot, araignee ou tout autre moyen automatise, sauf a des fins
+# d'indexation des moteurs de recherche". Le robots.txt ne donne pas ce consentement.
+EXCLUDED_MERCHANTS = ('Jumia',)
+SKUS = {k: dict(v, offers=[o for o in v['offers'] if o['merchant'] not in EXCLUDED_MERCHANTS])
+        for k, v in SKUS.items()}
+SKUS = {k: v for k, v in SKUS.items() if v['offers']}
 
 
 class TLSError(Exception):
