@@ -180,3 +180,59 @@ Each morning, report to the parent agent: how many models were collected, any me
 why, the new index URL, and anything a human should look at (an unusually wide spread, a merchant that
 started blocking, a model that disappeared from a merchant's catalogue). Do not report a run as clean
 unless the checks under "What clean looks like" all passed.
+
+## State at handover (10 December 2026, 02h00 Casablanca)
+
+Written for an agent that can only read and report. Nothing here needs a credential.
+
+**What is live**
+
+- Site: http://aliexpress.tmbtpstudio.com (GitHub Pages, repo `tmbtp-public/aliexpress-maroc`, branch `main`, root `/`).
+- 86 pages: 26 comparison pages (`/comparateur-<sku>.html`) where at least two merchants carry the model,
+  41 single-merchant price pages (`/prix-<sku>.html`), the section index `/prix-un-seul-marchand.html`,
+  the comparator index `/comparateur-telephones.html`, the existing guides, and `/RUNBOOK.md`.
+- `sitemap.xml` carries 86 URLs. All prices are dated 10 December 2026, read between 01h18 and 02h45 Casablanca.
+- Daily collection: `.github/workflows/collect-prices.yml`, id `447721407`, cron `0 7 * * *` (07:00 UTC),
+  also `workflow_dispatch`. It runs `src/collect.py`, rebuilds and pushes with the repository's own
+  `GITHUB_TOKEN` (`permissions: contents: write`). No personal token is used by the workflow.
+- `src/collect.py` holds 67 models in `SKUS`. One HTTP request per product page per run: a page shared by
+  several capacities (Aymen Store) is fetched once and cached in memory for the run.
+
+**What is unfinished**
+
+1. Three models never got a price because Aymen Store began timing out after roughly forty reads on the
+   night of 9-10 December: `pixel-10-pro-128go`, `pixel-10-pro-256go`, `pixel-10-pro-xl-256go`.
+   Retry them on a later day, one page at a time, with 15-20 seconds between reads. If Aymen Store times
+   out again, stop for the day; do not loop. A merchant that starts refusing us is the case the drop rule
+   exists for.
+2. No HTTPS certificate has been issued for `aliexpress.tmbtpstudio.com` yet. The site answers on http only.
+   The certificate has to be checked without any credential:
+   `curl -sI https://aliexpress.tmbtpstudio.com/` answers even without a valid certificate for the domain,
+   and `echo | openssl s_client -connect aliexpress.tmbtpstudio.com:443 -servername aliexpress.tmbtpstudio.com 2>/dev/null | openssl x509 -noout -subject`
+   prints the certificate actually served. `CN = *.github.io` means GitHub has not issued the custom-domain
+   certificate yet; `CN = aliexpress.tmbtpstudio.com` means it has. DNS is correct (CNAME to
+   `tmbtp-public.github.io`) and the domain's CAA record allows `letsencrypt.org`, so nothing is wrong on
+   our side: wait, then report. Turning on "Enforce HTTPS" needs an authenticated call to the Pages API;
+   an agent that cannot authenticate should report the certificate and leave the switch alone.
+3. Seventeen candidate models were read and deliberately not published, because no price could be
+   attributed to the exact capacity, or because no merchant published a price at all:
+   iPhone 15 / 15 Plus / 14 / 14 Plus (single displayed price, no capacity selector on the Aymen page),
+   iPhone 15 Pro / 15 Pro Max / 14 Pro / 14 Plus, Galaxy S25, Galaxy S24 Ultra (no price published),
+   iPhone 17 Pro Max 2 To (eZone returns 0, out of stock), and the three Pixel models above.
+   They are not bugs: the rule is that a price is never attributed to a capacity it does not belong to.
+4. The classic GitHub token used for tonight's uploads was revoked at handover. `push_all.py` therefore
+   fails with `PUTFAIL ... 401` and must not be used; the workflow's own token is what publishes now.
+
+**Exact steps for the three Pixel retries** (only on a day when a merchant read is allowed)
+
+```
+cd /tmp/site
+python3 -c "import json;p='expand2_state.json';s=json.load(open(p));[s.pop(k,None) for k in ['pixel-10-pro-128go','pixel-10-pro-256go','pixel-10-pro-xl-256go']];json.dump(s,open(p,'w'),indent=1)"
+python3 -u expand2.py 60     # reads them one by one; a timeout leaves the model DROP
+python3 assemble2.py         # writes the snapshot and adds the model to SKUS in collect.py
+python3 run.py               # rebuilds dist/, checks internal links
+python3 push_all.py          # needs a token with contents:write in /tmp/token_raw.txt
+```
+
+If Aymen Store times out, the model stays `DROP` in `expand2_state.json` and nothing is published:
+that is the correct outcome, not a failure to work around.
