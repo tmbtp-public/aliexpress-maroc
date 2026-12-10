@@ -107,6 +107,99 @@ SKUS = {
             {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-galaxy-a57-5g-128gb-8gb-ram-neuf-gris-68443472.html', 'rule': 'jsonld'},
         ],
     },
+
+    'iphone-16e-128go': {
+        'label': 'iPhone 16e 128 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-16e-128-gb/', 'rule': 'jsonld'},
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/apple-iphone-16e-prix-maroc-128-go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-air-256go': {
+        'label': 'iPhone Air 256 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-air/', 'rule': 'jsonld'},
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-air-prix-maroc-ttc-256go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-duo-512go': {
+        'label': 'iPhone Duo 512 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-duo-prix-maroc-ttc-512-go', 'rule': 'jsonld'},
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-duo-512gb-ciel-nocturne-performance-elegance-et-grande-capacite-de-stockage-68449793.html', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-17-pro-1to': {
+        'label': 'iPhone 17 Pro 1 To',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-17-pro/', 'rule': 'jsonld'},
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-17-pro-1tb-argent-silver-a19-pro-hexa-core-6.3-inch-neuf-67755540.html', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-17-pro-max-1to': {
+        'label': 'iPhone 17 Pro Max 1 To',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-17-pro-max/', 'rule': 'jsonld'},
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-17-pro-max-prix-maroc-ttc-1to', 'rule': 'jsonld'},
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-17-pro-max-1tb-bleu-intense-6.9-inch-neuf-67916430.html', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-18-pro-1to': {
+        'label': 'iPhone 18 Pro 1 To',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-18-pro/', 'rule': 'jsonld'},
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-18-pro-prix-maroc-ttc-1-to', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-18-pro-max-1to': {
+        'label': 'iPhone 18 Pro Max 1 To',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-18-pro-max/', 'rule': 'jsonld'},
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-18-pro-max-prix-maroc-ttc-1to', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-12-64go': {
+        'label': 'iPhone 12 64 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-12-64go/', 'rule': 'jsonld'},
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-12-6.1-64gb-4go-vert-41192045.html', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-s26-512go': {
+        'label': 'Samsung Galaxy S26 512 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/samsung-galaxy-s26-512go/', 'rule': 'jsonld'},
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-s26-prix-maroc-ttc-12-go-512-go', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-s26-ultra-512go': {
+        'label': 'Samsung Galaxy S26 Ultra 512 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/samsung-galaxy-s26-ultra/', 'rule': 'jsonld'},
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-s26-ultra-prix-maroc-ttc-12go-512go', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-s26-fe-256go': {
+        'label': 'Samsung Galaxy S26 FE 256 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-s26-fe-prix-maroc-8-go-256-go', 'rule': 'jsonld'},
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-galaxy-s26-fe-5g-8go-ram-256go-ecran-6.7-dynamic-amoled-2x-120hz-exynos-2500-camera-50mp-ois-zoom-optique-3x-4900mah-ip68-pistache-68594149.html', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-a07-64go': {
+        'label': 'Samsung Galaxy A07 64 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-a07-prix-maroc-ttc-4-go-64-go', 'rule': 'jsonld'},
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-galaxy-a07-64g-4g-ram-violet-68540387.html', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-a07-128go': {
+        'label': 'Samsung Galaxy A07 128 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-a07-prix-maroc-ttc-4-go-128-go', 'rule': 'jsonld'},
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-smartphone-galaxy-a07-4g-black-4gb-ram-128gb-storage-68075814.html', 'rule': 'jsonld'},
+        ],
+    },
 }
 
 
