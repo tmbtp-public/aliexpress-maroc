@@ -36,55 +36,77 @@ it from here.
    `check_hostname` untouched. There is no fallback that disables it. If a merchant's certificate cannot be
    verified, the fetch raises `TLSError`, that merchant is dropped for the day (`"dropped": "tls"` in the
    snapshot) and named on the model page next to the other dropped merchants. A price is only published when
-   it was read over a verified connection.
+   it was read over a verified connection. The GitHub Actions job runs this same collector, so the rule
+   holds there too.
 
-## Daily run (about 3 minutes)
+## Daily run: GitHub Actions (this is the normal path)
 
-Run in the workspace box (Python 3 standard library only; no packages needed).
+The collection, rebuild and publish run **inside the repository**, on a schedule, with no personal
+credential:
+
+- Workflow: `.github/workflows/collect-prices.yml`
+- Runs page: `https://github.com/tmbtp-public/aliexpress-maroc/actions/workflows/collect-prices.yml`
+- Schedule: `0 7 * * *` UTC = **08:00 Casablanca** (Morocco is UTC+1 all year).
+- Credential: the repository's own `GITHUB_TOKEN` with `permissions: contents: write`. No personal
+  token is used and none should ever be added.
+
+What the workflow does, in order: checkout -> copy `src/*.py` and `prices/` into a scratch directory ->
+`python3 collect.py` -> `python3 run.py` -> `python3 ci_check.py fresh` (fails if no snapshot carries
+today's date or if no price was read) -> copy the generated pages to the repo root and the snapshots to
+`prices/` -> commit and push -> wait for the Pages build and run `python3 ci_check.py live <date>`, which
+fails the job if the live site does not yet show today's snapshot.
+
+GitHub Pages then republishes the branch automatically (the repo root is the site). A red run means the
+site still shows the previous day's dated prices, which is the honest failure mode: the dates on the page
+are always the dates the prices were read.
+
+Note: GitHub disables scheduled workflows in repositories with no activity for 60 days. If the schedule
+stops firing, open the Actions tab and re-enable it (or push any commit).
+
+## Manual run (debugging only, about 3 minutes)
+
+Use this when the workflow fails and you need to see why, or when adding a model. It runs in the
+workspace box with Python 3 standard library only.
 
 ```bash
-# 0. One-time per agent session: restore the sources and the last snapshots
-mkdir -p /tmp/site/dist /tmp/site/prices
-cd /tmp/site
-curl -sL https://aliexpress.tmbtpstudio.com/src/README.md -o /dev/null   # site is up?
-for f in build.py run.py push_all.py part1.py part2.py part3a.py part3b.py part5.py part6.py collect.py skus.json; do
+# 0. Restore the sources and the last snapshots
+mkdir -p /tmp/site && cd /tmp/site
+for f in build.py run.py push_all.py ci_check.py part1.py part2.py part3a.py part3b.py part5.py part6.py collect.py skus.json; do
   curl -sL "https://aliexpress.tmbtpstudio.com/src/$f" -o "$f"
 done
-# snapshots currently published (optional; collect.py overwrites them anyway)
-for f in $(curl -s https://api.github.com/repos/tmbtp-public/aliexpress-maroc/contents/prices | python3 -c "import sys,json;print(' '.join(x['name'] for x in json.load(sys.stdin)))"); do
+mkdir -p prices
+for f in $(curl -s https://api.github.com/repos/tmbtp-public/aliexpress-maroc/contents/prices | python3 -c "import sys,json;print(' '.join(x['name'] for x in json.load(sys.stdin) if x['name'].endswith('.json')))"); do
   curl -sL "https://aliexpress.tmbtpstudio.com/prices/$f" -o "prices/$f"
 done
 
-# 1. Collect today's prices (writes /tmp/site/prices/<sku>.json)
-cd /tmp/site && python3 collect.py
+# 1. Collect today's prices (skips any model already read today)
+python3 collect.py
 
-# 2. Check the collection before publishing anything
-python3 - <<'PY'
-import glob, json
-for f in sorted(glob.glob('/tmp/site/prices/*.json')):
-    d = json.load(open(f))
-    for o in d['offers']:
-        print('%-30s %-12s %-9s %s %s' % (d['label'], o['merchant'], o.get('price'), o.get('stock') or '', o.get('read_at')))
-PY
+# 2. Check before publishing anything
+python3 ci_check.py fresh /tmp/site/prices
 
-# 3. Rebuild the site
-python3 run.py            # prints "pages: N", "broken internal links: []" and word counts
-
-# 4. Publish (needs a GitHub token with contents:write in /tmp/token_raw.txt)
-cp prices/*.json dist/prices/ 2>/dev/null || { mkdir -p dist/prices && cp prices/*.json dist/prices/; }
-python3 push_all.py       # prints "ok N err 0"
-
-# 5. Verify the live site (wait ~45 s for the Pages build first)
-sleep 45
-for u in comparateur-telephones comparateur-iphone-18-pro-256go; do
-  printf '%s ' "$u"; curl -s -o /dev/null -w '%{http_code}\n' "http://aliexpress.tmbtpstudio.com/$u.html"
-done
-curl -s http://aliexpress.tmbtpstudio.com/comparateur-telephones.html | grep -o 'relevés le [0-9]* [^<]*' | head -1
+# 3. Rebuild
+python3 run.py            # prints "pages: N" and "broken internal links: []"
 ```
 
-The site is still served over **http** only: GitHub has not issued the certificate for the subdomain
-(`https_certificate` is null in the Pages API). Do not set `https_enforced` until the certificate exists,
-or the site stops loading.
+Publishing by hand (`python3 push_all.py`) needs a GitHub token with `contents:write` in
+`/tmp/token_raw.txt`. That is for a human/agent bootstrap only: the daily job must not depend on it, and
+no personal token belongs in the repo or in the workflow.
+
+## The same-day guard
+
+`collect.py` refuses to read a product twice in one day:
+
+- On start it reads `prices/<sku>.json`; if `collected_date` is today, the model is **skipped** and the
+  script prints `SKIP <sku>: deja releve aujourd hui (<heure>)`.
+- A deliberate second read requires `--force`, which prints `FORCE <sku>: ...` so it is visible in the log.
+
+**When a same-day re-run is allowed:** only when the earlier run *failed* for that model, meaning the
+snapshot has no price (`"ok": false`) or the run crashed before writing it. Then run
+`python3 collect.py --force <sku>`. Never use `--force` to refresh a price that was read successfully:
+that breaks the one-request-per-product-per-day rule the merchants' robots files condition our access on.
+The scheduled workflow never passes `--force`, so a second trigger on the same day re-publishes the same
+snapshots and reads nothing.
 
 ## What "clean" looks like
 
@@ -133,7 +155,8 @@ say so.
 3. Add the entry to `src/skus.json` (key: `<model>-<capacity>go`, `rule`: `jsonld` for Jumia/eZone,
    `aymen_variant` with `variant: "256GB"` for Aymen Store). Mirror it in `SKUS` in `collect.py`
    (the two are the same data; `skus.json` is the readable copy).
-4. `python3 collect.py <new-key>` then `python3 run.py`, check the new page, publish.
+4. `python3 collect.py <new-key>` then `python3 run.py`, check the new page, publish (commit the
+   snapshot and the new page; the next scheduled run keeps it fresh).
 
 ## Known failure modes
 
