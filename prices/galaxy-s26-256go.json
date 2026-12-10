@@ -13,21 +13,9 @@
    "name": "Samsung Galaxy S26 256Go",
    "read_at": "2026-12-10 01:32",
    "ok": true
-  },
-  {
-   "merchant": "Jumia",
-   "url": "https://www.jumia.ma/samsung-galaxy-s26-63-12gb-ram-256-gb-rom-sky-blue-67758537.html",
-   "http": 200,
-   "name": "Samsung Galaxy S26 – 6,3\" – 12GB RAM + 256 GB ROM – Sky Blue",
-   "price": 9390.0,
-   "currency": "MAD",
-   "stock": "En stock",
-   "seller": "I_Store",
-   "price_before": 9990.0,
-   "read_at": "2026-12-10 01:32",
-   "ok": true
   }
  ],
  "collected_at": "2026-12-10 01:32",
- "collected_date": "2026-12-10"
+ "collected_date": "2026-12-10",
+ "note": "Instantane historique. Les offres Jumia ont ete retirees de cette copie publiee le 10 decembre 2026 : les conditions d'utilisation de Jumia interdisent la collecte automatisee de ses donnees. Les fichiers bruts restent dans l'historique git du depot."
 }
