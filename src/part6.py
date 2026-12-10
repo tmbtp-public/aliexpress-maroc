@@ -6,7 +6,8 @@ P6 = []
 
 DATE_FR = {'01': 'janvier', '02': 'février', '03': 'mars', '04': 'avril', '05': 'mai', '06': 'juin',
            '07': 'juillet', '08': 'août', '09': 'septembre', '10': 'octobre', '11': 'novembre', '12': 'décembre'}
-MERCHANT_SLUG = {'Aymen Store': 'aymen-store', 'Jumia': 'jumia', 'eZone': 'ezone'}
+MERCHANT_SLUG = {'Aymen Store': 'aymen-store', 'eZone': 'ezone'}
+ALLOWED = ('Aymen Store', 'eZone')
 
 
 def fr_date(d):
@@ -37,9 +38,14 @@ PRICES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prices')
 
 
 def load_all():
+    """Instantanes du dossier prices, filtres sur les marchands autorises a la publication.
+    Les instantanes Jumia restent dans le depot comme trace, sans etre publies."""
     out = []
     for f in sorted(glob.glob(os.path.join(PRICES_DIR, '*.json'))):
-        out.append(json.load(open(f, encoding='utf-8')))
+        d = json.load(open(f, encoding='utf-8'))
+        d['offers'] = [o for o in d['offers'] if o.get('merchant') in ALLOWED]
+        if d['offers']:
+            out.append(d)
     return out
 
 
@@ -66,10 +72,11 @@ def row(o):
 METHOD = """
 <h2>Comment ce prix a été relevé</h2>
 <ol>
-<li><b>Un robot identifié, une requête par fiche.</b> La lecture est faite par un programme qui se présente comme <code>TMBTP-PriceBot/1.0</code>, avec une adresse de contact, une seule requête par fiche produit et par jour. Aucune page de recherche n'est ouverte : Jumia interdit la recherche interne dans son <a href="https://www.jumia.ma/robots.txt" rel="nofollow noopener">robots.txt</a>, donc la fiche produit est lue directement.</li>
-<li><b>Le prix lu est celui que le marchand publie.</b> Sur Jumia et eZone, il vient des données structurées de la fiche (JSON-LD), recoupées avec le prix affiché à l'écran. Aymen Store ne publie pas le prix de chaque capacité en données structurées : le prix est lu dans son tableau « prix par capacité » et dans le prix affiché, qui doivent donner le même montant.</li>
+<li><b>Un robot identifié, une requête par fiche.</b> La lecture est faite par un programme qui se présente comme <code>TMBTP-PriceBot/1.0</code>, avec une adresse de contact, une seule requête par fiche produit et par jour, quelle que soit la capacité demandée. Aucune page de recherche n'est ouverte : la fiche produit est lue directement.</li>
+<li><b>Le prix lu est celui que le marchand publie.</b> Chez eZone, il vient des données structurées de la fiche (JSON-LD), recoupées avec le prix affiché à l'écran. Aymen Store ne publie pas le prix de chaque capacité en données structurées : le prix est lu dans son tableau « prix par capacité » et dans le prix affiché, qui doivent donner le même montant.</li>
 <li><b>Aucune substitution.</b> Le modèle et la capacité comparés sont ceux du titre. Une version Max, une capacité supérieure ou un appareil reconditionné n'est jamais mis à la place.</li>
 <li><b>Un marchand qui bloque la lecture est écarté.</b> Electroplanet et Marjane répondent 403 à la lecture de leur robots.txt, iStyle est derrière une protection Cloudflare, ElectroMall est injoignable. Ces quatre boutiques ne figurent pas ici et ne seront pas contournées.</li>
+<li><b>Jumia a été retiré, et pas pour un problème technique.</b> Ses conditions d'utilisation interdisent la collecte de données systématique ou automatisée sans accord écrit exprès, et l'accès au site par tout robot sauf pour l'indexation des moteurs de recherche. Un robots.txt qui laisse passer un robot ne vaut pas cet accord : les deux questions sont distinctes. Les prix Jumia relevés avant ce retrait ne sont plus publiés, et la collecte a été arrêtée dans le programme.</li>
 <li><b>Liens simples.</b> Aucun lien de ces pages n'est affilié : aucun programme n'est encore actif. Si un lien le devient un jour, il sera signalé, et le prix affiché restera celui du marchand, sans commission ajoutée.</li>
 </ol>
 """
@@ -79,10 +86,6 @@ PROMISE_ROWS = {
                     '1 à 3 jours partout au Maroc, gratuite dès 1 000 DH',
                     'Paiement à la livraison, commande aussi par WhatsApp',
                     'Boutique à Souk Ennajd, Casablanca'),
-    'Jumia': ('1 an de garantie internationale annoncée sur la fiche (vendeur tiers)',
-              'Frais affichés sur la fiche, à partir de 10 DH en point relais, gratuité selon le panier ; retour gratuit sous 7 jours',
-              'Non détaillé sur la fiche produit',
-              'Pas de boutique : livraison et points relais'),
     'eZone': ('12 mois de garantie fabricant, retour 7 jours, remboursement sous 14 jours',
               '24 à 48 h partout au Maroc, gratuite dès 2 000 DH',
               'Paiement à la livraison, espèces partout, carte à Casablanca',
@@ -103,15 +106,15 @@ PROMISES = """
 <h2>Ce que chaque marchand promet, d'après sa propre page</h2>
 <p>À ces prix, ce n'est pas l'écart de quelques centaines de dirhams qui décide, mais ce que chaque boutique s'engage à faire après le paiement. Ces lignes reprennent ce que chaque marchand écrit lui-même sur son site, sans ajout de notre part.</p>
 """ + promise_table() + """
-<p class="small mut">Sources, relevées le 10 décembre 2026 : pages produit d'<a href="https://aymenstore.com/produit/iphone-18-pro/" rel="nofollow noopener">Aymen Store</a>, fiche <a href="https://www.jumia.ma/apple-iphone-18-pro-256-go-63-12-go-ram-puce-a20-pro-noir-ios-68489653.html" rel="nofollow noopener">Jumia</a>, pages <a href="https://ezone.ma/livraison" rel="nofollow noopener">livraison</a> et <a href="https://ezone.ma/garantie-ezone" rel="nofollow noopener">garantie</a> d'eZone. Ces engagements peuvent changer : la page du marchand fait foi.</p>
+<p class="small mut">Sources, relevées le 10 décembre 2026 : pages produit d'<a href="https://aymenstore.com/produit/iphone-18-pro/" rel="nofollow noopener">Aymen Store</a>, pages <a href="https://ezone.ma/livraison" rel="nofollow noopener">livraison</a>, <a href="https://ezone.ma/garantie-ezone" rel="nofollow noopener">garantie</a> et <a href="https://ezone.ma/politique-de-retour" rel="nofollow noopener">retours</a> d'eZone. Ces engagements peuvent changer : la page du marchand fait foi.</p>
 """
 
 NOT_INCLUDED = """
 <h2>Ce que ces prix ne comprennent pas</h2>
 <ul>
-<li><b>La livraison.</b> Aymen Store annonce la livraison gratuite partout au Maroc. Jumia facture selon le mode choisi (domicile ou point de relais) et le seuil du panier. eZone affiche ses frais au moment de la commande. Ces montants ne sont pas dans le tableau.</li>
+<li><b>La livraison.</b> Aymen Store annonce la livraison gratuite partout au Maroc. eZone affiche ses frais au moment de la commande, gratuite dès 2 000 DH. Ces montants ne sont pas dans le tableau.</li>
 <li><b>Les frais d'importation.</b> Aucun ici : les trois marchands livrent depuis un stock au Maroc. Ce serait différent pour un achat en Chine, comme l'explique notre page sur la <a href="/douane-aliexpress-maroc.html">douane</a>.</li>
-<li><b>La garantie et le service.</b> Chaque marchand applique sa propre garantie. Chez Jumia, une partie des fiches appartient à des vendeurs tiers et non à Jumia : c'est le vendeur indiqué dans le tableau qu'il faut solliciter.</li>
+<li><b>La garantie et le service.</b> Chaque marchand applique sa propre garantie, celle qui est annoncée dans le tableau des engagements plus haut.</li>
 <li><b>Le coloris.</b> Le prix relevé est celui du coloris mis en avant par la fiche. Les autres coloris peuvent différer.</li>
 <li><b>Les accessoires et la carte SIM.</b> Le téléphone seul, sans accessoire ni forfait.</li>
 </ul>
@@ -129,7 +132,7 @@ def product_page(d):
     cheap, dear = offers[0], offers[-1]
     spread = dear['price'] - cheap['price']
     pct = spread / cheap['price'] * 100
-    missing = [m for m in ('Aymen Store', 'Jumia', 'eZone') if m not in [o['merchant'] for o in offers]]
+    missing = [m for m in ALLOWED if m not in [o['merchant'] for o in offers]]
     tls_dropped = sorted(set(o['merchant'] for o in d['offers'] if o.get('dropped') == 'tls'))
     tls_note = ''
     if tls_dropped:
@@ -143,7 +146,7 @@ def product_page(d):
         absent = ('<p>%s ne figure pas dans le tableau : ce marchand n\'avait pas ce modèle exact au moment du relevé. '
                   'Aucun autre téléphone n\'est mis à sa place.</p>' % ' et '.join(missing))
     else:
-        absent = '<p>Les trois marchands avaient le modèle exact en stock au moment du relevé.</p>'
+        absent = '<p>Les deux marchands avaient le modèle exact en stock au moment du relevé.</p>'
 
     if len(offers) > 2:
         mid = 'Entre les deux, %s affiche %s DH, soit %s DH de plus que le moins cher.' % (
@@ -187,7 +190,7 @@ def product_page(d):
 
 <p class="small mut">Une erreur dans un prix ? <a href="/affiliation.html">Écrivez-nous</a> avec le modèle et l'heure du relevé : la ligne est vérifiée et corrigée, ou retirée. Retour à la <a href="/comparateur-telephones.html">liste des modèles comparés</a>.</p>
 """ % dict(date_fr=date_fr, hour_fr=hour_fr, rows=rows,
-           absent_short=('Les trois marchands avaient le modèle exact en stock.' if not missing else
+           absent_short=('Les deux marchands avaient le modèle exact en stock.' if not missing else
                          'Marchand(s) absent(s) du tableau : %s.' % ', '.join(missing)),
            absent=absent,
            cheap_price=fr_num(cheap['price']), cheap_m=cheap['merchant'],
@@ -223,7 +226,7 @@ idx_rows = '\n'.join(
     % (s, lab, fr_num(p), m, n, dt) for (lab, p, m, n, s, dt) in idx)
 
 index_body = """
-<p>Les prix des téléphones vendus au Maroc, relevés chez les marchands qui laissent un robot identifié lire leurs fiches, avec la date et l'heure de chaque relevé. Une page par modèle, et jusqu'à trois marchands comparés quand le modèle existe chez les trois.</p>
+<p>Les prix des téléphones vendus au Maroc, relevés chez les marchands qui laissent un robot identifié lire leurs fiches, avec la date et l'heure de chaque relevé. Une page par modèle, avec les deux marchands comparés quand le modèle existe chez les deux.</p>
 
 <div class="note"><p><b>%(n)d modèles ouverts, un relevé par jour.</b> Chaque page est générée à partir du relevé du jour : le prix, l'heure et le lien viennent de la fiche du marchand, pas d'une saisie à la main. Un modèle dont le relevé échoue est retiré plutôt que laissé en ligne avec un prix périmé.</p></div>
 
@@ -238,7 +241,7 @@ index_body = """
 <h2>La méthode, en trois lignes</h2>
 <ul>
 <li><b>Un relevé par jour, daté à l'heure près.</b> Chaque prix porte l'heure de sa lecture, pas celle de la page.</li>
-<li><b>Trois marchands, pas trente.</b> Aymen Store, Jumia et eZone : les seuls qui publient des prix lisibles et laissent passer un robot identifié. Electroplanet, Marjane, iStyle et ElectroMall sont écartés, sans contournement.</li>
+<li><b>Deux marchands, pas trente.</b> Aymen Store et eZone : les seuls, parmi ceux que nous avons vérifiés, qui publient des prix lisibles et dont les conditions autorisent la lecture automatique. Jumia a été retiré : ses conditions interdisent la collecte automatisée sans accord écrit. Electroplanet, Marjane, iStyle et ElectroMall sont écartés, sans contournement.</li>
 <li><b>Aucun modèle de remplacement.</b> Si un marchand n'a pas le modèle exact, sa ligne est absente et c'est écrit sur la page du modèle.</li>
 </ul>
 <h2>Les modèles qu'un seul marchand vend</h2>
@@ -249,6 +252,6 @@ index_body = """
 
 P6.append(dict(slug="comparateur-telephones",
                title="Comparateur de prix téléphones au Maroc : relevés datés",
-               desc="Comparateur de prix de smartphones au Maroc : prix relevés chez Aymen Store, Jumia et eZone, datés à l'heure près, avec la méthode de relevé.",
+               desc="Comparateur de prix de smartphones au Maroc : prix relevés chez Aymen Store et eZone, datés à l'heure près, avec la méthode de relevé.",
                h1="Comparateur de prix téléphones au Maroc",
                body=index_body))
