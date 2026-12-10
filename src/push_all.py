@@ -28,16 +28,28 @@ files=[]
 for dirpath,_,fs in os.walk(root):
     for f in fs:
         files.append(os.path.relpath(os.path.join(dirpath,f),root).replace(os.sep,'/'))
-ok=err=0
+files.sort()
+import sys
+sl=[a for a in sys.argv[1:] if a.startswith('--slice=')]
+if sl:
+    a,b=sl[0].split('=',1)[1].split(':')
+    files=files[int(a):int(b)]
+    print('slice',a,b,'->',len(files),'fichiers')
+ok=err=skip=0
 for rel in sorted(files):
     data = base64.b64encode(open(os.path.join(root,rel),'rb').read()).decode()
     payload={"message":"Update %s"%rel,"content":data}
+    import hashlib
+    data_b=open(os.path.join(root,rel),'rb').read()
+    blob_sha=hashlib.sha1(b'blob %d\x00'%len(data_b)+data_b).hexdigest()
     try:
         payload["sha"]=api('contents/'+rel)['sha']
+        if payload["sha"]==blob_sha:
+            skip+=1; continue
     except urllib.error.HTTPError as e:
         if e.code!=404: print("GETfail",rel,e.code); err+=1; continue
     try:
         api('contents/'+rel,'PUT',json.dumps(payload).encode()); ok+=1
     except urllib.error.HTTPError as e:
         print("PUTFAIL",rel,e.code,e.read()[:200].decode('utf-8','replace')); err+=1
-print("ok",ok,"err",err,"total",len(files))
+print("ok",ok,"err",err,"skip",skip,"total",len(files))
