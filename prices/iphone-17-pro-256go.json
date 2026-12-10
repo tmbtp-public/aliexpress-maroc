@@ -17,19 +17,6 @@
    "ok": true
   },
   {
-   "merchant": "Jumia",
-   "url": "https://www.jumia.ma/apple-iphone-17-pro-256gb-silver-67917496.html",
-   "http": 200,
-   "name": "Apple Iphone 17 Pro 256GB Silver",
-   "price": 14300.0,
-   "currency": "MAD",
-   "stock": "En stock",
-   "seller": "Jumia",
-   "price_before": 15990.0,
-   "read_at": "2026-12-10 01:18",
-   "ok": true
-  },
-  {
    "merchant": "eZone",
    "url": "https://ezone.ma/produit/iphone-17-pro-prix-maroc-ttc-256go",
    "http": 200,
@@ -44,5 +31,6 @@
   }
  ],
  "collected_at": "2026-12-10 01:19",
- "collected_date": "2026-12-10"
+ "collected_date": "2026-12-10",
+ "note": "Instantane historique. Les offres Jumia ont ete retirees de cette copie publiee le 10 decembre 2026 : les conditions d'utilisation de Jumia interdisent la collecte automatisee de ses donnees. Les fichiers bruts restent dans l'historique git du depot."
 }
