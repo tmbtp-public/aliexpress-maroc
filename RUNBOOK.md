@@ -228,11 +228,12 @@ Written for an agent that can read and report, and that may have the browser but
 
 **The two facts about the schedule, kept separate**
 
-1. *Does the workflow run end to end when it is launched by hand?* This is what the runs page answers. The
-   first hand launch on 10 December at 08:54 UTC failed at `python3 run.py` because `src/part7.py` was
-   missing from the repository; the file was added at 09:01 UTC and the launch was repeated. A run that
-   ends green has collected, rebuilt, committed, waited for Pages and confirmed the live page carries
-   today's date.
+1. *Does the workflow run end to end when it is launched by hand?* Yes, as of 10 December 2026. The first
+   hand launch (run `48509173021`, 08:54 UTC) failed at `python3 run.py` because `src/part7.py` was missing
+   from the repository; the file was added at 09:01 UTC and the launch repeated (run `48510488132`,
+   09:02 UTC), which ended green: collect, rebuild, commit `16d5253`, Pages build, then the live check that
+   the site carries today's date. The site now shows a reading of 10 December 2026 at 09h0x for the models
+   read by that run, and 01h18 for the 13 that had already been read that morning.
 2. *Does the cron fire on its own?* Only the clock proves this. The workflow was created on 10 December at
    00:30 UTC; at 09:05 UTC the only runs were the hand launches, so nothing was proven yet. GitHub can take
    a while to start honouring a new schedule. Check at 07:30 UTC the next morning: if no run with event
@@ -258,8 +259,8 @@ Written for an agent that can read and report, and that may have the browser but
    copy. Watch the first run after it.
 2. The repository's `prices/` folder held only 13 snapshots, so a workflow run re-reads the other ~54
    models. Nothing is wrong with the prices, but a second run on the same day reads those product pages a
-   second time, which the one-request-per-product-per-day rule exists to avoid. A green run commits every
-   snapshot under `prices/`, so this heals itself on the first successful run.
+   second time, which the one-request-per-product-per-day rule exists to avoid. The green run of 09:02 UTC
+   committed every snapshot, so `prices/` now holds 68 files and the next run will read nothing twice.
 3. Models read and deliberately not published, because no price can be attributed to the exact capacity or
    no merchant publishes one: iPhone 15, 15 Plus, 14, 14 Plus, iPhone 15 Pro, 15 Pro Max, 14 Pro, Galaxy S25,
    Galaxy S24 Ultra, iPhone 17 Pro Max 2 To. Not bugs: the capacity rule is the point.
