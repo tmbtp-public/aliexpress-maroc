@@ -200,6 +200,187 @@ SKUS = {
             {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-smartphone-galaxy-a07-4g-black-4gb-ram-128gb-storage-68075814.html', 'rule': 'jsonld'},
         ],
     },
+
+    'iphone-16-128go': {
+        'label': 'iPhone 16 128 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/apple-iphone-16-prix-maroc-128-go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-16-plus-128go': {
+        'label': 'iPhone 16 Plus 128 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/apple-iphone-16-plus-prix-maroc-128-go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-16-256go': {
+        'label': 'iPhone 16 256 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/apple-iphone-16-prix-maroc-256-go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-16-plus-256go': {
+        'label': 'iPhone 16 Plus 256 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/apple-iphone-16-plus-prix-maroc-256-go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-16-512go': {
+        'label': 'iPhone 16 512 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/apple-iphone-16-prix-maroc-512-go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-16-plus-512go': {
+        'label': 'iPhone 16 Plus 512 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/apple-iphone-16-plus-prix-maroc-512-go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-16e-256go': {
+        'label': 'iPhone 16e 256 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/apple-iphone-16e-prix-maroc-256-go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-17e-256go': {
+        'label': 'iPhone 17e 256 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-17e-prix-maroc-ttc-256go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-16e-512go': {
+        'label': 'iPhone 16e 512 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/apple-iphone-16e-prix-maroc-512-go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-17e-512go': {
+        'label': 'iPhone 17e 512 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-17e-prix-maroc-ttc-512go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-air-512go': {
+        'label': 'iPhone Air 512 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-air-prix-maroc-ttc-512go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-air-1to': {
+        'label': 'iPhone Air 1 To',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-air-prix-maroc-ttc-1to', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-17-512go': {
+        'label': 'iPhone 17 512 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-17-prix-maroc-ttc-512go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-duo-256go': {
+        'label': 'iPhone Duo 256 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-duo-prix-maroc-ttc-256-go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-18-pro-2to': {
+        'label': 'iPhone 18 Pro 2 To',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-18-pro-prix-maroc-ttc-2-to', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-18-pro-max-2to': {
+        'label': 'iPhone 18 Pro Max 2 To',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-18-pro-max-prix-maroc-ttc-2to', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-s26-plus-256go': {
+        'label': 'Samsung Galaxy S26 Plus 256 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-s26-plus-prix-maroc-ttc-12go-256go', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-s26-plus-512go': {
+        'label': 'Samsung Galaxy S26 Plus 512 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-s26-plus-prix-maroc-ttc-12go-512go', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-s26-ultra-1to': {
+        'label': 'Samsung Galaxy S26 Ultra 1 To',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-s26-ultra-prix-maroc-ttc-16go-1to', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-a17-128go': {
+        'label': 'Samsung Galaxy A17 128 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-a17-prix-maroc-4-go-128-go', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-a17-256go': {
+        'label': 'Samsung Galaxy A17 256 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-a17-prix-maroc-8-go-256-go', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-a27-128go': {
+        'label': 'Samsung Galaxy A27 128 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-a27-5g-prix-maroc-6-go-128-go', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-a27-256go': {
+        'label': 'Samsung Galaxy A27 256 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-a27-5g-prix-maroc-8-go-256-go', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-s25-ultra-256go': {
+        'label': 'Samsung Galaxy S25 Ultra 256 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-s25-ultra-prix-maroc-12-go-256-go', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-s25-ultra-512go': {
+        'label': 'Samsung Galaxy S25 Ultra 512 Go',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-s25-ultra-prix-maroc-12-go-512-go', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-s25-ultra-1to': {
+        'label': 'Samsung Galaxy S25 Ultra 1 To',
+        'offers': [
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-s25-ultra-prix-maroc-12-go-1-to', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-s25-fe-256go': {
+        'label': 'Samsung Galaxy S25 FE 256 Go',
+        'offers': [
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-smartphone-galaxy-s25-fe-256gb-8gb-ram-68075659.html', 'rule': 'jsonld'},
+        ],
+    },
+    'pixel-11-pro-256go': {
+        'label': 'Google Pixel 11 Pro 256 Go',
+        'offers': [
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/google-pixel-11-pro-5g-6.3-inch-160mm-256gb-fog-neuf-68331390.html', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-a37-256go': {
+        'label': 'Samsung Galaxy A37 256 Go',
+        'offers': [
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-galaxy-a37-5g-awesome-charcoal-8gb-ram-256gb-storage-6.7-inch-fhd-super-amoled-68253251.html', 'rule': 'jsonld'},
+        ],
+    },
+    'pixel-10a-128go': {
+        'label': 'Google Pixel 10a 128 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/google-pixel-10a-128go/', 'rule': 'jsonld'},
+        ],
+    },
 }
 
 
@@ -207,7 +388,12 @@ class TLSError(Exception):
     pass
 
 
+_CACHE = {}
+
+
 def fetch(url):
+    if url in _CACHE:
+        return _CACHE[url]
     try:
         r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40, context=CTX)
     except ssl.SSLCertVerificationError as e:
@@ -216,7 +402,9 @@ def fetch(url):
         if isinstance(getattr(e, 'reason', None), ssl.SSLCertVerificationError):
             raise TLSError('certificat TLS non verifiable: %s' % e.reason.verify_message)
         raise
-    return r.status, r.read().decode('utf-8', 'replace')
+    out = (r.status, r.read().decode('utf-8', 'replace'))
+    _CACHE[url] = out
+    return out
 
 
 def ld_nodes(html):
