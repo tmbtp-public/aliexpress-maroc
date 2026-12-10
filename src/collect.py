@@ -1,0 +1,195 @@
+# -*- coding: utf-8 -*-
+"""Collecte les prix d'un produit chez les marchands autorises (robots.txt OK).
+Une requete par URL, une fois par jour. Ecrit un instantane JSON date."""
+import json, os, re, ssl, sys, time, datetime, zoneinfo, urllib.request, html as H
+
+UA = {'User-Agent': 'TMBTP-PriceBot/1.0 (+https://aliexpress.tmbtpstudio.com/contact.html)'}
+CTX = ssl.create_default_context(); CTX.check_hostname = False; CTX.verify_mode = ssl.CERT_NONE
+TZ = zoneinfo.ZoneInfo('Africa/Casablanca')
+SNAP = '/tmp/site/prices'
+
+SKUS = {
+    'iphone-18-pro-256go': {
+        'label': 'iPhone 18 Pro 256 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-18-pro/', 'rule': 'aymen_variant', 'variant': '256GB'},
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-18-pro-256-go-63-12-go-ram-puce-a20-pro-noir-ios-68489653.html', 'rule': 'jsonld'},
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-18-pro-prix-maroc-ttc-256-go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-18-pro-max-256go': {
+        'label': 'iPhone 18 Pro Max 256 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-18-pro-max/', 'rule': 'aymen_variant', 'variant': '256GB'},
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-18-pro-max-256gb-noir-black-neuf-68308530.html', 'rule': 'jsonld'},
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-18-pro-max-prix-maroc-ttc-256go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-17-pro-max-256go': {
+        'label': 'iPhone 17 Pro Max 256 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-17-pro-max/', 'rule': 'aymen_variant', 'variant': '256GB'},
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-17-pro-max-256gb-bleu-intense-smartphone-5g-lte-ip68-dual-sim-a19-pro-hexa-core-ecran-super-retina-xdr-oled-6.9-inch-1320-x-2868-nfcbluetooth-6-ios-26-neuf-67400696.html', 'rule': 'jsonld'},
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-17-pro-max-prix-maroc-ttc-256go', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-17-pro-256go': {
+        'label': 'iPhone 17 Pro 256 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-17-pro/', 'rule': 'aymen_variant', 'variant': '256GB'},
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/apple-iphone-17-pro-256gb-silver-67917496.html', 'rule': 'jsonld'},
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/iphone-17-pro-prix-maroc-ttc-256go', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-s26-ultra-256go': {
+        'label': 'Samsung Galaxy S26 Ultra 256 Go',
+        'offers': [
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-smartphone-galaxy-s26-ultra-android-256gb-privacy-display-galaxy-ai-ai-camera-super-fast-charging-3.0-durable-battery-2026-black-68103300.html', 'rule': 'jsonld'},
+            {'merchant': 'eZone', 'url': 'https://ezone.ma/produit/samsung-galaxy-s26-ultra-prix-maroc-ttc-12go-256go', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-a57-256go': {
+        'label': 'Samsung Galaxy A57 256 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/samsung-galaxy-a57-8go-256go', 'rule': 'aymen_variant', 'variant': '256GB'},
+            {'merchant': 'Jumia', 'url': 'https://www.jumia.ma/samsung-smartphone-galaxy-a57-5g-256gb-8-ram-awesome-gray-68093133.html', 'rule': 'jsonld'},
+        ],
+    },
+}
+
+
+def fetch(url):
+    r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40, context=CTX)
+    return r.status, r.read().decode('utf-8', 'replace')
+
+
+def ld_nodes(html):
+    out = []
+    for b in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S):
+        try:
+            d = json.loads(b)
+        except Exception:
+            continue
+        stack = [d]
+        while stack:
+            n = stack.pop()
+            if isinstance(n, dict):
+                out.append(n)
+                stack.extend(n.values())
+            elif isinstance(n, list):
+                stack.extend(n)
+    return out
+
+
+def clean_price(txt):
+    t = re.sub(r'[\s\u00a0\u202f]', '', txt or '')
+    m = re.search(r'(\d[\d.,]*)', t)
+    if not m:
+        return None
+    s = m.group(1).rstrip('.,')
+    if ',' in s and '.' in s:      # 19,499.00 -> 19499.00
+        s = s.replace(',', '')
+    elif ',' in s:
+        head, _, tail = s.rpartition(',')
+        s = s.replace(',', '') if len(tail) == 3 else head + '.' + tail
+    return float(s)
+
+
+def parse_jsonld(html):
+    prod = None
+    for n in ld_nodes(html):
+        if n.get('@type') == 'Product' and n.get('offers'):
+            prod = n
+            break
+    if not prod:
+        return {}
+    off = prod['offers']
+    if isinstance(off, list):
+        off = off[0]
+    res = {'name': prod.get('name'), 'price': None, 'currency': off.get('priceCurrency'),
+           'stock': None, 'seller': (off.get('seller') or {}).get('name') if isinstance(off.get('seller'), dict) else None}
+    if off.get('@type') == 'AggregateOffer':
+        res['price'] = off.get('lowPrice')
+        res['price_note'] = 'fourchette %s-%s' % (off.get('lowPrice'), off.get('highPrice'))
+    else:
+        res['price'] = float(off['price']) if off.get('price') is not None else None
+    av = (off.get('availability') or '')
+    res['stock'] = 'En stock' if 'InStock' in av else ('Rupture' if 'OutOfStock' in av else av or None)
+    # prix barre si present
+    for sp in (off.get('priceSpecification') or []):
+        if isinstance(sp, dict) and 'Strikethrough' in str(sp.get('priceType', '')):
+            res['price_before'] = float(sp['price'])
+    return res
+
+
+def parse_aymen_variant(html, variant):
+    res = {}
+    # ligne "256 Go ... 16 000 MAD"
+    m = re.search(r'data-opt="Stockage" data-val="%s"[^>]*>\s*<span>([^<]+)</span>\s*<b>([^<]+)</b>' % re.escape(variant), html)
+    if m:
+        res['variant_label'] = H.unescape(m.group(1)).strip()
+        res['price'] = clean_price(H.unescape(m.group(2)))
+        res['currency'] = 'MAD'
+    # prix affiche principal
+    mp = re.search(r'data-pprice>([^<]+)<small>([^<]+)</small>', html)
+    if mp:
+        res['price_displayed'] = clean_price(mp.group(1))
+    ms = re.search(r'class="stock-dot[^"]*"[^>]*>([^<]+)<', html)
+    if ms:
+        res['stock'] = H.unescape(ms.group(1)).strip()
+    if not res.get('price'):
+        mp2 = re.search(r'data-pprice>([^<]+)<small>([^<]+)</small>', html)
+        if mp2:
+            res['price'] = clean_price(mp2.group(1))
+            res['variant_note'] = 'prix unique, pas de selecteur de capacite'
+    mh = re.search(r'<h1>([^<]+)</h1>', html)
+    if mh:
+        res['name'] = H.unescape(mh.group(1)).strip()
+    # recoupement JSON-LD
+    ld = parse_jsonld(html)
+    if ld.get('price_note'):
+        res['ld_aggregate'] = ld.get('price_note')
+    return res
+
+
+def collect(sku_key):
+    sku = SKUS[sku_key]
+    out = {'sku': sku_key, 'label': sku['label'], 'offers': []}
+    for o in sku['offers']:
+        rec = {'merchant': o['merchant'], 'url': o['url']}
+        try:
+            st, html = fetch(o['url'])
+            rec['http'] = st
+            if o['rule'] == 'jsonld':
+                rec.update(parse_jsonld(html))
+                if o['merchant'] == 'Jumia':
+                    mw = re.search(r'-lthr -fs16 -pvxs -ubpt">([\d\s.,]+)\s*Dhs', html)
+                    if mw:
+                        rec['price_before'] = clean_price(mw.group(1))
+            else:
+                rec.update(parse_aymen_variant(html, o['variant']))
+            rec['read_at'] = datetime.datetime.now(TZ).strftime('%Y-%m-%d %H:%M')
+            rec['ok'] = rec.get('price') is not None
+        except Exception as e:
+            rec['ok'] = False
+            rec['error'] = str(e)[:200]
+            rec['read_at'] = datetime.datetime.now(TZ).strftime('%Y-%m-%d %H:%M')
+        out['offers'].append(rec)
+        time.sleep(2)
+    out['collected_at'] = datetime.datetime.now(TZ).strftime('%Y-%m-%d %H:%M')
+    out['collected_date'] = datetime.datetime.now(TZ).strftime('%Y-%m-%d')
+    return out
+
+
+if __name__ == '__main__':
+    os.makedirs(SNAP, exist_ok=True)
+    keys = sys.argv[1:] or list(SKUS)
+    for k in keys:
+        data = collect(k)
+        with open(os.path.join(SNAP, k + '.json'), 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+        hist = os.path.join(SNAP, 'history', k)
+        os.makedirs(hist, exist_ok=True)
+        with open(os.path.join(hist, data['collected_date'] + '.json'), 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+        print(json.dumps(data, ensure_ascii=False, indent=1))
