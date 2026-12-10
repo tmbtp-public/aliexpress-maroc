@@ -1,0 +1,145 @@
+# RUNBOOK: daily price collection for the Morocco phone comparator
+
+This repo publishes two things from one GitHub Pages site (`aliexpress.tmbtpstudio.com`):
+
+- the AliExpress guides (static pages, hand-written in `src/part1.py` ... `src/part5.py`);
+- the phone price comparator, generated from dated price snapshots (`src/part6.py` + `prices/*.json`).
+
+This runbook covers the comparator only. Someone who has never seen this work should be able to run
+it from here.
+
+## What the pieces are
+
+| File | What it does |
+|---|---|
+| `src/collect.py` | Visits one product page per merchant per model and writes a dated snapshot to `prices/<sku>.json` (and a copy under `prices/history/<sku>/<date>.json`). |
+| `src/skus.json` | The SKU mapping table: one entry per model, with the exact product URL at each merchant and the extraction rule. This is the file to edit when adding a model. |
+| `src/part6.py` | Builds one page per model plus the index, from the snapshots. No price is typed by hand. |
+| `src/run.py`, `src/build.py`, `src/part*.py` | Build the whole site into `dist/`. |
+| `src/push_all.py` | Uploads everything in `dist/` to the GitHub repo through the contents API. |
+| `prices/*.json` | The snapshots that were used to build the pages currently live. Public on purpose: the price history is auditable. |
+
+## Ground rules (do not break these)
+
+1. **Identify the bot.** Every request carries
+   `User-Agent: TMBTP-PriceBot/1.0 (+https://aliexpress.tmbtpstudio.com/contact.html)`.
+   Jumia's robots.txt permits scraping only by a bot that clearly identifies itself and its owner.
+2. **One request per product page per day.** The collector sleeps between requests and never retries in a loop.
+3. **Never open a search page or a listing page.** Jumia's robots.txt disallows `/*q=` and `*/catalog/`.
+   The collector reads product pages only, found through the sitemaps.
+4. **Respect robots.txt per host** before adding a merchant. If it returns 403 or blocks the bot, the
+   merchant is dropped and the drop is stated on the pages. No workarounds, no proxies, no Cloudflare games.
+5. **No substitution.** A page compares one exact model and capacity. If a merchant does not carry it,
+   its row is absent and the page says so. Never fill the row with a different phone, capacity or condition.
+6. **No invented or estimated prices.** The number published is the number read, with the hour of the read.
+
+## Daily run (about 3 minutes)
+
+Run in the workspace box (Python 3 standard library only; no packages needed).
+
+```bash
+# 0. One-time per agent session: restore the sources and the last snapshots
+mkdir -p /tmp/site/dist /tmp/site/prices
+cd /tmp/site
+curl -sL https://aliexpress.tmbtpstudio.com/src/README.md -o /dev/null   # site is up?
+for f in build.py run.py push_all.py part1.py part2.py part3a.py part3b.py part5.py part6.py collect.py skus.json; do
+  curl -sL "https://aliexpress.tmbtpstudio.com/src/$f" -o "$f"
+done
+# snapshots currently published (optional; collect.py overwrites them anyway)
+for f in $(curl -s https://api.github.com/repos/tmbtp-public/aliexpress-maroc/contents/prices | python3 -c "import sys,json;print(' '.join(x['name'] for x in json.load(sys.stdin)))"); do
+  curl -sL "https://aliexpress.tmbtpstudio.com/prices/$f" -o "prices/$f"
+done
+
+# 1. Collect today's prices (writes /tmp/site/prices/<sku>.json)
+cd /tmp/site && python3 collect.py
+
+# 2. Check the collection before publishing anything
+python3 - <<'PY'
+import glob, json
+for f in sorted(glob.glob('/tmp/site/prices/*.json')):
+    d = json.load(open(f))
+    for o in d['offers']:
+        print('%-30s %-12s %-9s %s %s' % (d['label'], o['merchant'], o.get('price'), o.get('stock') or '', o.get('read_at')))
+PY
+
+# 3. Rebuild the site
+python3 run.py            # prints "pages: N", "broken internal links: []" and word counts
+
+# 4. Publish (needs a GitHub token with contents:write in /tmp/token_raw.txt)
+cp prices/*.json dist/prices/ 2>/dev/null || { mkdir -p dist/prices && cp prices/*.json dist/prices/; }
+python3 push_all.py       # prints "ok N err 0"
+
+# 5. Verify the live site (wait ~45 s for the Pages build first)
+sleep 45
+for u in comparateur-telephones comparateur-iphone-18-pro-256go; do
+  printf '%s ' "$u"; curl -s -o /dev/null -w '%{http_code}\n' "http://aliexpress.tmbtpstudio.com/$u.html"
+done
+curl -s http://aliexpress.tmbtpstudio.com/comparateur-telephones.html | grep -o 'relevés le [0-9]* [^<]*' | head -1
+```
+
+The site is still served over **http** only: GitHub has not issued the certificate for the subdomain
+(`https_certificate` is null in the Pages API). Do not set `https_enforced` until the certificate exists,
+or the site stops loading.
+
+## What "clean" looks like
+
+- `collect.py` prints a JSON block per model, every offer with `"ok": true` and a price.
+- `run.py` prints `pages: 24` (or more, as models are added) and `broken internal links: []`.
+- `push_all.py` prints `ok N err 0`.
+- Every live page shows the day's date and an hour next to each price, and the index lists the models
+  with the cheapest price and the merchant.
+
+If any of that is not true, **do not publish**: a page with a stale price presented as today's is worse
+than a page with yesterday's date on it.
+
+## When a merchant breaks
+
+**A merchant starts returning 403, a challenge page, or an empty page.**
+1. Check its robots.txt first (`curl -s https://<merchant>/robots.txt`).
+2. If the block is deliberate, remove that merchant from every entry in `src/skus.json`, note it in the
+   "Pourquoi seulement ces marchands" section of `src/part6.py`, rebuild and publish. Do not try another
+   user-agent, a proxy or a different route.
+3. If it is a temporary error (500, timeout), skip that merchant for the day: its row disappears from the
+   page automatically because the offer has `"ok": false`.
+
+**A merchant changes its page markup and the price comes back null.**
+1. Fetch the page once by hand and look for the structured data:
+   `curl -s <product url> | grep -o '<script type="application/ld+json".*' | head -c 2000`.
+2. Jumia and eZone are read from `Product.offers.price` in that JSON-LD. If they moved the price
+   elsewhere, fix `parse_jsonld()` in `collect.py`.
+3. Aymen Store publishes no per-capacity price in JSON-LD: the price is read from its
+   `data-opt="Stockage" data-val="256GB"` row (label + amount) and cross-checked against the
+   `data-pprice` block. If that markup changes, fix `parse_aymen_variant()`.
+4. Re-run `collect.py` for the affected model only: `python3 collect.py iphone-18-pro-256go`.
+5. If the price cannot be read reliably, drop the offer rather than publishing a guess.
+
+## Adding a model
+
+1. Find the product page at each merchant (sitemap, not the site search):
+   - Jumia: `https://static.jumia.ma/products-sitemap-1.xml.gz` ... `-78` (URLs end in an id, product pages are `*.html`).
+   - eZone: `https://ezone.ma/sitemap-products.xml` (product pages are `/produit/<slug>`).
+   - Aymen Store: `https://aymenstore.com/sitemap-aymen.xml` (product pages are `/produit/<slug>/`).
+2. Open each candidate once and confirm the page's own product name matches the exact model **and capacity**.
+   A "Max", a bigger capacity or a "remis à neuf" is a different product.
+3. Add the entry to `src/skus.json` (key: `<model>-<capacity>go`, `rule`: `jsonld` for Jumia/eZone,
+   `aymen_variant` with `variant: "256GB"` for Aymen Store). Mirror it in `SKUS` in `collect.py`
+   (the two are the same data; `skus.json` is the readable copy).
+4. `python3 collect.py <new-key>` then `python3 run.py`, check the new page, publish.
+
+## Known failure modes
+
+- **First Pages build after a multi-file commit fails, a later one succeeds.** Check
+  `GET /repos/tmbtp-public/aliexpress-maroc/pages/builds` before concluding anything is broken.
+- **New files can 404 for a minute or two** after the push while the build finishes. Re-check before
+  re-uploading.
+- **The GitHub token expires.** `push_all.py` will print `PUTFAIL ... 401`. A new fine-grained token with
+  `contents:write` on `tmbtp-public/aliexpress-maroc` has to be placed in `/tmp/token_raw.txt`.
+- **Aymen Store single-variant pages** have no capacity selector; the collector falls back to the
+  displayed price and marks the row `prix unique, pas de sélecteur de capacité`. That note is shown on the page.
+
+## Reporting
+
+Each morning, report to the parent agent: how many models were collected, any merchant that failed and
+why, the new index URL, and anything a human should look at (an unusually wide spread, a merchant that
+started blocking, a model that disappeared from a merchant's catalogue). Do not report a run as clean
+unless the checks under "What clean looks like" all passed.
