@@ -44,7 +44,12 @@ it from here.
 The collection, rebuild and publish run **inside the repository**, on a schedule, with no personal
 credential:
 
-- Workflow: `.github/workflows/collect-prices.yml`
+- Workflow source: `src/workflow/collect-prices.yml` in this repo. It has to be copied to
+  `.github/workflows/collect-prices.yml` to become active: the token used to publish this site has the
+  `repo` scope only, and GitHub refuses to create files under `.github/workflows/` with a token that lacks
+  the `workflow` scope. Either add the `workflow` scope to that token, or paste the file once in the GitHub
+  UI (Add file -> Create new file -> path `.github/workflows/collect-prices.yml`, content copied from
+  `src/workflow/collect-prices.yml`).
 - Runs page: `https://github.com/tmbtp-public/aliexpress-maroc/actions/workflows/collect-prices.yml`
 - Schedule: `0 7 * * *` UTC = **08:00 Casablanca** (Morocco is UTC+1 all year).
 - Credential: the repository's own `GITHUB_TOKEN` with `permissions: contents: write`. No personal
