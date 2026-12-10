@@ -1,0 +1,35 @@
+{
+ "sku": "iphone-17-pro-max-512go",
+ "label": "iPhone 17 Pro Max 512 Go",
+ "offers": [
+  {
+   "merchant": "Aymen Store",
+   "url": "https://aymenstore.com/produit/iphone-17-pro-max/",
+   "http": 200,
+   "variant_label": "512 Go",
+   "price": 16000.0,
+   "currency": "MAD",
+   "price_displayed": 14200.0,
+   "stock": "En stock · livraison en 1 à 3 jours",
+   "name": "iPhone 17 Pro Max",
+   "ld_aggregate": "fourchette 13700-19700",
+   "read_at": "2026-12-10 01:31",
+   "ok": true
+  },
+  {
+   "merchant": "eZone",
+   "url": "https://ezone.ma/produit/iphone-17-pro-max-prix-maroc-ttc-512go",
+   "http": 200,
+   "name": "iPhone 17 Pro Max 512Go",
+   "price": 18490.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "price_before": 20490.0,
+   "read_at": "2026-12-10 01:31",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-10 01:31",
+ "collected_date": "2026-12-10"
+}
