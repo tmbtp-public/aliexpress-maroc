@@ -1,0 +1,21 @@
+{
+ "sku": "iphone-17-pro-1to",
+ "label": "iPhone 17 Pro 1 To",
+ "offers": [
+  {
+   "merchant": "Aymen Store",
+   "url": "https://aymenstore.com/produit/iphone-17-pro/",
+   "http": 200,
+   "name": "iPhone 17 Pro",
+   "price": 12600,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "price_note": "fourchette 12600-16700",
+   "read_at": "2026-12-10 09:03",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-10 09:03",
+ "collected_date": "2026-12-10"
+}

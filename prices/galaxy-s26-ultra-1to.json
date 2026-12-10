@@ -1,0 +1,21 @@
+{
+ "sku": "galaxy-s26-ultra-1to",
+ "label": "Samsung Galaxy S26 Ultra 1 To",
+ "offers": [
+  {
+   "merchant": "eZone",
+   "url": "https://ezone.ma/produit/samsung-galaxy-s26-ultra-prix-maroc-ttc-16go-1to",
+   "http": 200,
+   "name": "Samsung Galaxy S26 Ultra 16Go - 1To",
+   "price": 18599.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "price_before": 18790.0,
+   "read_at": "2026-12-10 09:04",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-10 09:04",
+ "collected_date": "2026-12-10"
+}

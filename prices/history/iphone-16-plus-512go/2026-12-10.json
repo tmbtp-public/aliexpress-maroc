@@ -1,0 +1,20 @@
+{
+ "sku": "iphone-16-plus-512go",
+ "label": "iPhone 16 Plus 512 Go",
+ "offers": [
+  {
+   "merchant": "eZone",
+   "url": "https://ezone.ma/produit/apple-iphone-16-plus-prix-maroc-512-go",
+   "http": 200,
+   "name": "Apple iPhone 16 Plus 512 Go",
+   "price": 18190.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "read_at": "2026-12-10 09:03",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-10 09:03",
+ "collected_date": "2026-12-10"
+}

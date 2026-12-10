@@ -1,0 +1,20 @@
+{
+ "sku": "galaxy-a07-64go",
+ "label": "Samsung Galaxy A07 64 Go",
+ "offers": [
+  {
+   "merchant": "eZone",
+   "url": "https://ezone.ma/produit/samsung-galaxy-a07-prix-maroc-ttc-4-go-64-go",
+   "http": 200,
+   "name": "Samsung Galaxy A07 4 Go / 64 Go",
+   "price": 1699.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "read_at": "2026-12-10 09:03",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-10 09:03",
+ "collected_date": "2026-12-10"
+}

@@ -1,0 +1,34 @@
+{
+ "sku": "iphone-18-pro-1to",
+ "label": "iPhone 18 Pro 1 To",
+ "offers": [
+  {
+   "merchant": "Aymen Store",
+   "url": "https://aymenstore.com/produit/iphone-18-pro/",
+   "http": 200,
+   "name": "iPhone 18 Pro",
+   "price": 15000,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "price_note": "fourchette 15000-26000",
+   "read_at": "2026-12-10 09:03",
+   "ok": true
+  },
+  {
+   "merchant": "eZone",
+   "url": "https://ezone.ma/produit/iphone-18-pro-prix-maroc-ttc-1-to",
+   "http": 200,
+   "name": "iPhone 18 Pro 1To",
+   "price": 26899.0,
+   "currency": "MAD",
+   "stock": "https://schema.org/BackOrder",
+   "seller": null,
+   "price_before": 27399.0,
+   "read_at": "2026-12-10 09:03",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-10 09:03",
+ "collected_date": "2026-12-10"
+}
