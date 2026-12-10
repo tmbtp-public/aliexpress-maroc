@@ -1,0 +1,48 @@
+{
+ "sku": "iphone-18-pro-256go",
+ "label": "iPhone 18 Pro 256 Go",
+ "offers": [
+  {
+   "merchant": "Aymen Store",
+   "url": "https://aymenstore.com/produit/iphone-18-pro/",
+   "http": 200,
+   "variant_label": "256 Go",
+   "price": 16000.0,
+   "currency": "MAD",
+   "price_displayed": 16000.0,
+   "stock": "En stock · livraison en 1 à 3 jours",
+   "name": "iPhone 18 Pro",
+   "ld_aggregate": "fourchette 15000-26000",
+   "read_at": "2026-12-10 01:08",
+   "ok": true
+  },
+  {
+   "merchant": "Jumia",
+   "url": "https://www.jumia.ma/apple-iphone-18-pro-256-go-63-12-go-ram-puce-a20-pro-noir-ios-68489653.html",
+   "http": 200,
+   "name": "Apple iPhone 18 Pro 256 Go 6,3\" 12 Go RAM Puce A20 Pro Noir iOs",
+   "price": 16399.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": "PHONE TECH",
+   "price_before": 19499.0,
+   "read_at": "2026-12-10 01:08",
+   "ok": true
+  },
+  {
+   "merchant": "eZone",
+   "url": "https://ezone.ma/produit/iphone-18-pro-prix-maroc-ttc-256-go",
+   "http": 200,
+   "name": "iPhone 18 Pro 256Go",
+   "price": 17299.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "price_before": 17799.0,
+   "read_at": "2026-12-10 01:08",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-10 01:08",
+ "collected_date": "2026-12-10"
+}
