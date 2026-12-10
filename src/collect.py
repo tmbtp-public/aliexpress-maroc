@@ -381,6 +381,73 @@ SKUS = {
             {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/google-pixel-10a-128go/', 'rule': 'jsonld'},
         ],
     },
+
+    'pixel-10a-256go': {
+        'label': 'Google Pixel 10a 256 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/google-pixel-10a-256go/', 'rule': 'jsonld'},
+        ],
+    },
+    'pixel-11-256go': {
+        'label': 'Google Pixel 11 256 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/google-pixel-11-256go/', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-z-flip-8-256go': {
+        'label': 'Samsung Galaxy Z Flip 8 256 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/samsung-galaxy-z-flip-8-256go/', 'rule': 'jsonld'},
+        ],
+    },
+    'galaxy-a37-128go': {
+        'label': 'Samsung Galaxy A37 128 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/samsung-galaxy-a37-6go-128go/', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-13-128go': {
+        'label': 'iPhone 13 128 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-13-128go/', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-13-256go': {
+        'label': 'iPhone 13 256 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-13-256go/', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-13-pro-256go': {
+        'label': 'iPhone 13 Pro 256 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-13-pro-256go/', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-13-pro-max-256go': {
+        'label': 'iPhone 13 Pro Max 256 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-13-pro-max-256go/', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-12-128go': {
+        'label': 'iPhone 12 128 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-12-128go/', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-12-pro-256go': {
+        'label': 'iPhone 12 Pro 256 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-12-pro-256go/', 'rule': 'jsonld'},
+        ],
+    },
+    'iphone-xr-64go': {
+        'label': 'iPhone XR 64 Go',
+        'offers': [
+            {'merchant': 'Aymen Store', 'url': 'https://aymenstore.com/produit/iphone-xr-64go/', 'rule': 'jsonld'},
+        ],
+    },
 }
 
 
