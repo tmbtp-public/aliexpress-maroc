@@ -1,0 +1,35 @@
+{
+ "sku": "iphone-18-pro-256go",
+ "label": "iPhone 18 Pro 256 Go",
+ "offers": [
+  {
+   "merchant": "Aymen Store",
+   "url": "https://aymenstore.com/produit/iphone-18-pro/",
+   "http": 200,
+   "variant_label": "256 Go",
+   "price": 16000.0,
+   "currency": "MAD",
+   "price_displayed": 16000.0,
+   "stock": "En stock · livraison en 1 à 3 jours",
+   "name": "iPhone 18 Pro",
+   "ld_aggregate": "fourchette 15000-26000",
+   "read_at": "2026-12-11 08:53",
+   "ok": true
+  },
+  {
+   "merchant": "eZone",
+   "url": "https://ezone.ma/produit/iphone-18-pro-prix-maroc-ttc-256-go",
+   "http": 200,
+   "name": "iPhone 18 Pro 256Go",
+   "price": 17299.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "price_before": 17799.0,
+   "read_at": "2026-12-11 08:53",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-11 08:53",
+ "collected_date": "2026-12-11"
+}

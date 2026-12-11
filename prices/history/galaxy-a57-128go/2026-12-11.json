@@ -1,0 +1,20 @@
+{
+ "sku": "galaxy-a57-128go",
+ "label": "Samsung Galaxy A57 128 Go",
+ "offers": [
+  {
+   "merchant": "Aymen Store",
+   "url": "https://aymenstore.com/produit/samsung-galaxy-a57-8go-128go/",
+   "http": 200,
+   "price_displayed": 3800.0,
+   "stock": "En stock · livraison en 1 à 3 jours",
+   "price": 3800.0,
+   "variant_note": "prix unique, pas de selecteur de capacite",
+   "name": "Samsung Galaxy A57 8Go 128Go",
+   "read_at": "2026-12-11 08:54",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-11 08:54",
+ "collected_date": "2026-12-11"
+}

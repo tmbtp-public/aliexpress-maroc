@@ -1,0 +1,20 @@
+{
+ "sku": "iphone-13-pro-256go",
+ "label": "iPhone 13 Pro 256 Go",
+ "offers": [
+  {
+   "merchant": "Aymen Store",
+   "url": "https://aymenstore.com/produit/iphone-13-pro-256go/",
+   "http": 200,
+   "name": "iPhone 13 Pro – 256Go",
+   "price": 12500.0,
+   "currency": "MAD",
+   "stock": "Rupture",
+   "seller": null,
+   "read_at": "2026-12-11 08:56",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-11 08:56",
+ "collected_date": "2026-12-11"
+}

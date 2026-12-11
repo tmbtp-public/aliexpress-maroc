@@ -1,0 +1,21 @@
+{
+ "sku": "galaxy-s26-plus-256go",
+ "label": "Samsung Galaxy S26 Plus 256 Go",
+ "offers": [
+  {
+   "merchant": "eZone",
+   "url": "https://ezone.ma/produit/samsung-galaxy-s26-plus-prix-maroc-ttc-12go-256go",
+   "http": 200,
+   "name": "Samsung Galaxy S26 Plus 12Go - 256Go",
+   "price": 11649.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "price_before": 11890.0,
+   "read_at": "2026-12-11 08:55",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-11 08:55",
+ "collected_date": "2026-12-11"
+}

@@ -1,0 +1,20 @@
+{
+ "sku": "iphone-12-64go",
+ "label": "iPhone 12 64 Go",
+ "offers": [
+  {
+   "merchant": "Aymen Store",
+   "url": "https://aymenstore.com/produit/iphone-12-64go/",
+   "http": 200,
+   "name": "iPhone 12 – 64Go",
+   "price": 6000.0,
+   "currency": "MAD",
+   "stock": "Rupture",
+   "seller": null,
+   "read_at": "2026-12-11 08:54",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-11 08:54",
+ "collected_date": "2026-12-11"
+}

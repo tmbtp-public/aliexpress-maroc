@@ -13,7 +13,7 @@
    "stock": "En stock · livraison en 1 à 3 jours",
    "name": "iPhone 18 Pro",
    "ld_aggregate": "fourchette 15000-26000",
-   "read_at": "2026-12-10 01:18",
+   "read_at": "2026-12-11 08:53",
    "ok": true
   },
   {
@@ -26,11 +26,10 @@
    "stock": "En stock",
    "seller": null,
    "price_before": 17799.0,
-   "read_at": "2026-12-10 01:18",
+   "read_at": "2026-12-11 08:53",
    "ok": true
   }
  ],
- "collected_at": "2026-12-10 01:18",
- "collected_date": "2026-12-10",
- "note": "Instantane historique. Les offres Jumia ont ete retirees de cette copie publiee le 10 decembre 2026 : les conditions d'utilisation de Jumia interdisent la collecte automatisee de ses donnees. Les fichiers bruts restent dans l'historique git du depot."
+ "collected_at": "2026-12-11 08:53",
+ "collected_date": "2026-12-11"
 }

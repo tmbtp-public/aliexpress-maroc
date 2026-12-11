@@ -1,0 +1,20 @@
+{
+ "sku": "galaxy-a37-128go",
+ "label": "Samsung Galaxy A37 128 Go",
+ "offers": [
+  {
+   "merchant": "Aymen Store",
+   "url": "https://aymenstore.com/produit/samsung-galaxy-a37-6go-128go/",
+   "http": 200,
+   "name": "Samsung Galaxy A37 6Go 128Go",
+   "price": 3000.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "read_at": "2026-12-11 08:56",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-11 08:56",
+ "collected_date": "2026-12-11"
+}

@@ -1,0 +1,32 @@
+{
+ "sku": "galaxy-s26-512go",
+ "label": "Samsung Galaxy S26 512 Go",
+ "offers": [
+  {
+   "merchant": "Aymen Store",
+   "url": "https://aymenstore.com/produit/samsung-galaxy-s26-512go/",
+   "http": 200,
+   "name": "Samsung Galaxy S26 512Go",
+   "price": 7600.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "read_at": "2026-12-11 08:54",
+   "ok": true
+  },
+  {
+   "merchant": "eZone",
+   "url": "https://ezone.ma/produit/samsung-galaxy-s26-prix-maroc-ttc-12-go-512-go",
+   "http": 200,
+   "name": "Samsung Galaxy S26 12 Go / 512 Go",
+   "price": 10749.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "read_at": "2026-12-11 08:54",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-11 08:54",
+ "collected_date": "2026-12-11"
+}
