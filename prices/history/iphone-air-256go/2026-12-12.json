@@ -1,0 +1,33 @@
+{
+ "sku": "iphone-air-256go",
+ "label": "iPhone Air 256 Go",
+ "offers": [
+  {
+   "merchant": "Aymen Store",
+   "url": "https://aymenstore.com/produit/iphone-air/",
+   "http": 200,
+   "name": "iPhone Air",
+   "price": 9500,
+   "currency": "MAD",
+   "stock": "Rupture",
+   "seller": null,
+   "price_note": "fourchette 9500-None",
+   "read_at": "2026-12-12 08:43",
+   "ok": true
+  },
+  {
+   "merchant": "eZone",
+   "url": "https://ezone.ma/produit/iphone-air-prix-maroc-ttc-256go",
+   "http": 200,
+   "name": "iPhone Air 256Go",
+   "price": 9499.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "read_at": "2026-12-12 08:43",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-12 08:43",
+ "collected_date": "2026-12-12"
+}

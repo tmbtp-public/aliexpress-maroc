@@ -7,12 +7,12 @@
    "url": "https://aymenstore.com/produit/samsung-galaxy-s26-ultra/",
    "http": 200,
    "name": "Samsung Galaxy S26 Ultra",
-   "price": 10200,
+   "price": 10800,
    "currency": "MAD",
    "stock": "En stock",
    "seller": null,
-   "price_note": "fourchette 10200-11500",
-   "read_at": "2026-12-11 08:54",
+   "price_note": "fourchette 10800-11500",
+   "read_at": "2026-12-12 08:44",
    "ok": true
   },
   {
@@ -25,10 +25,10 @@
    "stock": "En stock",
    "seller": null,
    "price_before": 15790.0,
-   "read_at": "2026-12-11 08:54",
+   "read_at": "2026-12-12 08:44",
    "ok": true
   }
  ],
- "collected_at": "2026-12-11 08:54",
- "collected_date": "2026-12-11"
+ "collected_at": "2026-12-12 08:44",
+ "collected_date": "2026-12-12"
 }

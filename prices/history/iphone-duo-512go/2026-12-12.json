@@ -1,0 +1,20 @@
+{
+ "sku": "iphone-duo-512go",
+ "label": "iPhone Duo 512 Go",
+ "offers": [
+  {
+   "merchant": "eZone",
+   "url": "https://ezone.ma/produit/iphone-duo-prix-maroc-ttc-512-go",
+   "http": 200,
+   "name": "iPhone Duo 512Go",
+   "price": 37199.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "read_at": "2026-12-12 08:43",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-12 08:43",
+ "collected_date": "2026-12-12"
+}

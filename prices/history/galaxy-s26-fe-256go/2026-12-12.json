@@ -1,0 +1,20 @@
+{
+ "sku": "galaxy-s26-fe-256go",
+ "label": "Samsung Galaxy S26 FE 256 Go",
+ "offers": [
+  {
+   "merchant": "eZone",
+   "url": "https://ezone.ma/produit/samsung-galaxy-s26-fe-prix-maroc-8-go-256-go",
+   "http": 200,
+   "name": "Samsung Galaxy S26 FE 8 Go / 256 Go",
+   "price": 7779.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "read_at": "2026-12-12 08:44",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-12 08:44",
+ "collected_date": "2026-12-12"
+}

@@ -1,0 +1,20 @@
+{
+ "sku": "galaxy-s26-256go",
+ "label": "Samsung Galaxy S26 256 Go",
+ "offers": [
+  {
+   "merchant": "Aymen Store",
+   "url": "https://aymenstore.com/produit/samsung-galaxy-s26-256go/",
+   "http": 200,
+   "price_displayed": 7000.0,
+   "stock": "En stock · livraison en 1 à 3 jours",
+   "price": 7000.0,
+   "variant_note": "prix unique, pas de selecteur de capacite",
+   "name": "Samsung Galaxy S26 256Go",
+   "read_at": "2026-12-12 08:43",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-12 08:43",
+ "collected_date": "2026-12-12"
+}

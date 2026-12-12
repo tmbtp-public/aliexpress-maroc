@@ -1,0 +1,20 @@
+{
+ "sku": "galaxy-a57-256go",
+ "label": "Samsung Galaxy A57 256 Go",
+ "offers": [
+  {
+   "merchant": "Aymen Store",
+   "url": "https://aymenstore.com/produit/samsung-galaxy-a57-8go-256go",
+   "http": 200,
+   "price_displayed": 4400.0,
+   "stock": "En stock · livraison en 1 à 3 jours",
+   "price": 4400.0,
+   "variant_note": "prix unique, pas de selecteur de capacite",
+   "name": "Samsung Galaxy A57 8Go 256Go",
+   "read_at": "2026-12-12 08:43",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-12 08:43",
+ "collected_date": "2026-12-12"
+}

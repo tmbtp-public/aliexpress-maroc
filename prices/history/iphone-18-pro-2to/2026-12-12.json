@@ -1,0 +1,21 @@
+{
+ "sku": "iphone-18-pro-2to",
+ "label": "iPhone 18 Pro 2 To",
+ "offers": [
+  {
+   "merchant": "eZone",
+   "url": "https://ezone.ma/produit/iphone-18-pro-prix-maroc-ttc-2-to",
+   "http": 200,
+   "name": "iPhone 18 Pro 2To",
+   "price": 36199.0,
+   "currency": "MAD",
+   "stock": "https://schema.org/BackOrder",
+   "seller": null,
+   "price_before": 36699.0,
+   "read_at": "2026-12-12 08:45",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-12 08:45",
+ "collected_date": "2026-12-12"
+}

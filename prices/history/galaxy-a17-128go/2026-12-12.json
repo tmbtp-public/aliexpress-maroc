@@ -1,0 +1,20 @@
+{
+ "sku": "galaxy-a17-128go",
+ "label": "Samsung Galaxy A17 128 Go",
+ "offers": [
+  {
+   "merchant": "eZone",
+   "url": "https://ezone.ma/produit/samsung-galaxy-a17-prix-maroc-4-go-128-go",
+   "http": 200,
+   "name": "Samsung Galaxy A17 4 Go / 128 Go",
+   "price": 2649.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "read_at": "2026-12-12 08:45",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-12 08:45",
+ "collected_date": "2026-12-12"
+}

@@ -1,0 +1,34 @@
+{
+ "sku": "galaxy-s26-ultra-512go",
+ "label": "Samsung Galaxy S26 Ultra 512 Go",
+ "offers": [
+  {
+   "merchant": "Aymen Store",
+   "url": "https://aymenstore.com/produit/samsung-galaxy-s26-ultra/",
+   "http": 200,
+   "name": "Samsung Galaxy S26 Ultra",
+   "price": 10800,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "price_note": "fourchette 10800-11500",
+   "read_at": "2026-12-12 08:44",
+   "ok": true
+  },
+  {
+   "merchant": "eZone",
+   "url": "https://ezone.ma/produit/samsung-galaxy-s26-ultra-prix-maroc-ttc-12go-512go",
+   "http": 200,
+   "name": "Samsung Galaxy S26 Ultra 12Go - 512Go",
+   "price": 15149.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "price_before": 15790.0,
+   "read_at": "2026-12-12 08:44",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-12 08:44",
+ "collected_date": "2026-12-12"
+}

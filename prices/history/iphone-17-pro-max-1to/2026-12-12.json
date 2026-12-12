@@ -1,0 +1,34 @@
+{
+ "sku": "iphone-17-pro-max-1to",
+ "label": "iPhone 17 Pro Max 1 To",
+ "offers": [
+  {
+   "merchant": "Aymen Store",
+   "url": "https://aymenstore.com/produit/iphone-17-pro-max/",
+   "http": 200,
+   "name": "iPhone 17 Pro Max",
+   "price": 13700,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "price_note": "fourchette 13700-19700",
+   "read_at": "2026-12-12 08:43",
+   "ok": true
+  },
+  {
+   "merchant": "eZone",
+   "url": "https://ezone.ma/produit/iphone-17-pro-max-prix-maroc-ttc-1to",
+   "http": 200,
+   "name": "iPhone 17 Pro Max 1To",
+   "price": 20490.0,
+   "currency": "MAD",
+   "stock": "En stock",
+   "seller": null,
+   "price_before": 23490.0,
+   "read_at": "2026-12-12 08:43",
+   "ok": true
+  }
+ ],
+ "collected_at": "2026-12-12 08:43",
+ "collected_date": "2026-12-12"
+}
