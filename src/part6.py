@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Pages comparateur telephones, generees depuis les instantanes de /tmp/site/prices."""
-import glob, json, os
+import datetime, zoneinfo, glob, json, os
 
 P6 = []
 
@@ -52,6 +52,13 @@ def load_all():
 SKUS = load_all()
 
 
+def is_fresh(o):
+    read_at = o.get('read_at') or ''
+    read_date = read_at.split()[0] if read_at else ''
+    today = datetime.datetime.now(zoneinfo.ZoneInfo('Africa/Casablanca')).strftime('%Y-%m-%d')
+    return bool(read_date == today and not o.get('stale'))
+
+
 def row(o):
     stock = o.get('stock') or 'non publié'
     extra = ''
@@ -62,11 +69,20 @@ def row(o):
     before = ''
     if o.get('price_before'):
         before = ' <span class="mut small">au lieu de %s DH</span>' % fr_num(o['price_before'])
+    read_at = o.get('read_at') or ''
+    if read_at:
+        read_date, read_hour = read_at.split()[:2]
+        read_label = '%s à %s' % (fr_date(read_date), fr_hour(read_hour))
+        stale = not is_fresh(o)
+    else:
+        read_label, stale = 'date inconnue', True
+    if stale:
+        read_label += '<br><span class="mut small">(ancien prix, non vérifié aujourd’hui)</span>'
     return ('<tr><td><b>%s</b>%s</td><td style="white-space:nowrap"><b>%s DH</b>%s</td><td>%s</td>'
-            '<td style="white-space:nowrap">%s</td>'
+            '<td>%s</td>'
             '<td style="white-space:nowrap"><a href="%s" rel="nofollow noopener">Voir la fiche</a></td></tr>'
-            % (o['merchant'], extra, fr_num(o['price']), before, stock,
-               fr_hour(o['read_at'].split()[1]), o['url']))
+            % (o['merchant'], extra, fr_num(o['price']), before, stock, read_label, o['url']))
+
 
 
 METHOD = """
@@ -122,12 +138,16 @@ NOT_INCLUDED = """
 
 
 def product_page(d):
-    offers = sorted([o for o in d['offers'] if o.get('ok')], key=lambda o: o['price'])
+    offers = sorted([o for o in d['offers'] if o.get('ok') and o.get('price') is not None], key=lambda o: o['price'])
+    display_offers = sorted(offers, key=lambda o: (not is_fresh(o), o['price']))
+    fresh_offers = sorted([o for o in display_offers if is_fresh(o)], key=lambda o: o['price'])
+    offers = fresh_offers if len(fresh_offers) >= 2 else display_offers
+
     if len(offers) < 2:
         return None
     collected = d['collected_at'].split()
     date_fr = fr_date(collected[0])
-    hours = sorted(set(o['read_at'].split()[1] for o in offers))
+    hours = sorted(set(o['read_at'].split()[1] for o in (fresh_offers or display_offers)))
     hour_fr = fr_hour(hours[0]) if len(hours) == 1 else 'entre %s et %s' % (fr_hour(hours[0]), fr_hour(hours[-1]))
     cheap, dear = offers[0], offers[-1]
     spread = dear['price'] - cheap['price']
@@ -140,13 +160,21 @@ def product_page(d):
                     'vérification TLS normale. Un certificat invalide fait retirer le marchand, comme un blocage '
                     'robots : la ligne est absente plutôt que remplie avec un prix dont on ne peut pas prouver '
                     "l'origine.</p>" % ', '.join(tls_dropped))
-    rows = '\n'.join(row(o) for o in offers)
+    rows = '\n'.join(row(o) for o in display_offers)
 
     if missing:
         absent = ('<p>%s ne figure pas dans le tableau : ce marchand n\'avait pas ce modèle exact au moment du relevé. '
                   'Aucun autre téléphone n\'est mis à sa place.</p>' % ' et '.join(missing))
     else:
         absent = '<p>Les deux marchands avaient le modèle exact en stock au moment du relevé.</p>'
+
+    stale_names = sorted({o['merchant'] for o in display_offers if not is_fresh(o)})
+    if stale_names and not missing:
+        absent = '<p>Les prix affichés n’ont pas tous été relus à la même date; l’ancien prix est marqué.</p>'
+    stale_note = ''
+    if stale_names:
+        stale_note = ('<p>Dernier prix connu chez %s : il reste affiché avec sa vraie date, mais n’a pas été vérifié aujourd’hui.</p>' % ', '.join(stale_names))
+        absent += stale_note
 
     if len(offers) > 2:
         mid = 'Entre les deux, %s affiche %s DH, soit %s DH de plus que le moins cher.' % (
@@ -161,12 +189,22 @@ def product_page(d):
                 'garantie annoncée et frais de livraison. Le prix publié est bien celui indiqué ci-dessus, relevé à l\'heure dite.</p></div>'
                 % ('%.1f' % pct).replace('.', ','))
 
+    old_mid = mid
+    if len(fresh_offers) >= 2:
+        mid = ('<h2>L’écart entre le moins cher et le plus cher</h2><p>Le prix le plus bas relevé est de <b>%s DH</b> chez <b>%s</b>. '
+               'Le plus haut est de <b>%s DH</b> chez <b>%s</b>. L’écart est de <b>%s DH</b>, soit <b>%s %%</b>.</p><p>%s</p>%s' %
+               (fr_num(cheap['price']), cheap['merchant'], fr_num(dear['price']), dear['merchant'],
+                fr_num(spread), ('%.1f' % pct).replace('.', ','), old_mid, flag))
+    else:
+        mid = ('<h2>Pas de comparaison complète aujourd’hui</h2><p>%d prix ont été vérifiés aujourd’hui. '
+               'Les anciennes lignes restent visibles avec leur date, mais ne sont pas traitées comme un prix actuel.</p>' % len(fresh_offers))
+
     body = """
-<p>Le même téléphone, le même jour, chez les marchands marocains qui publient leur prix en ligne. Chaque ligne porte l'heure exacte à laquelle le prix a été lu, et le lien mène directement à la fiche du marchand. Aucun prix de cette page n'est estimé, converti ou repris d'un autre site.</p>
+<p>Les prix viennent directement des fiches des marchands. Chaque ligne indique sa date et son heure réelles. Les prix non revérifiés restent marqués comme anciens.</p>
 
-<div class="note"><p><b>Prix relevés le %(date_fr)s à %(hour_fr)s, heure du Maroc.</b> %(absent_short)s</p></div>
+<div class="note"><p><b>Dernier relevé du site : %(date_fr)s.</b> La date de chaque prix est indiquée dans sa propre ligne.</p></div>
 
-<h2>Les prix du %(date_fr)s</h2>
+<h2>Prix connus</h2>
 <div style="overflow-x:auto">
 <table>
 <tr><th>Marchand</th><th>Prix TTC</th><th>Stock</th><th>Relevé</th><th>Lien</th></tr>
@@ -176,10 +214,7 @@ def product_page(d):
 <p class="small mut">Prix affichés par le marchand au moment du relevé, en dirhams, TTC. « TTC » veut dire que la TVA marocaine est incluse, comme sur toutes les boutiques en ligne du pays ; cela ne veut pas dire que la livraison est incluse.</p>
 %(absent)s
 
-<h2>L'écart entre le moins cher et le plus cher</h2>
-<p>Le prix le plus bas relevé est de <b>%(cheap_price)s DH</b> chez <b>%(cheap_m)s</b>. Le plus haut est de <b>%(dear_price)s DH</b> chez <b>%(dear_m)s</b>. L'écart est de <b>%(spread)s DH</b>, soit <b>%(pct_fr)s %%</b> du prix le plus bas, pour un téléphone identique : même modèle, même capacité, neuf.</p>
-<p>%(mid)s</p>
-%(flag)s
+%(mid)s
 %(tls_note)s
 %(promises)s
 %(not_included)s
@@ -213,27 +248,31 @@ P6.extend(PAGES)
 # ---- index ----
 idx = []
 for d in SKUS:
-    offers = sorted([o for o in d['offers'] if o.get('ok')], key=lambda o: o['price'])
-    if len(offers) < 2:
+    known = [o for o in d['offers'] if o.get('ok') and o.get('price') is not None]
+    if len(known) < 2:
         continue
+    current = [o for o in known if is_fresh(o)]
+    best = min(current or known, key=lambda o: o['price'])
     slug = 'comparateur-' + d['sku']
-    idx.append((d['label'], offers[0]['price'], offers[0]['merchant'], len(offers), slug,
-                fr_date(d['collected_at'].split()[0])))
+    read_date = best.get('read_at', '').split()[0]
+    date_label = fr_date(read_date) if read_date else 'date inconnue'
+    idx.append((d['label'], best['price'], best['merchant'], len(current), slug, date_label, not is_fresh(best)))
 idx.sort(key=lambda x: x[1])
-
 idx_rows = '\n'.join(
-    '<tr><td><a href="/%s.html">%s</a></td><td style="white-space:nowrap">%s DH</td><td>%s</td><td>%d</td><td style="white-space:nowrap">%s</td></tr>'
-    % (s, lab, fr_num(p), m, n, dt) for (lab, p, m, n, s, dt) in idx)
+    '<tr><td><a href="/%s.html">%s</a></td><td style="white-space:nowrap">%s DH</td><td>%s</td><td>%d</td><td style="white-space:nowrap">%s%s</td></tr>'
+    % (slug, label, fr_num(price), merchant, count, date,
+       ' <span class="mut small">(ancien prix)</span>' if stale else '')
+    for label, price, merchant, count, slug, date, stale in idx)
 
 index_body = """
 <p>Les prix des téléphones vendus au Maroc, relevés chez les marchands qui laissent un robot identifié lire leurs fiches, avec la date et l'heure de chaque relevé. Une page par modèle, avec les deux marchands comparés quand le modèle existe chez les deux.</p>
 
-<div class="note"><p><b>%(n)d modèles ouverts, un relevé par jour.</b> Chaque page est générée à partir du relevé du jour : le prix, l'heure et le lien viennent de la fiche du marchand, pas d'une saisie à la main. Un modèle dont le relevé échoue est retiré plutôt que laissé en ligne avec un prix périmé.</p></div>
+<div class="note"><p><b>%(n)d modèles avec deux prix connus.</b> La colonne « Marchands avec prix du jour » compte les prix relus aujourd’hui. Les anciens prix gardent leur date et sont marqués.</p></div>
 
 <h2>Modèles comparés</h2>
 <div style="overflow-x:auto">
 <table>
-<tr><th>Modèle</th><th>À partir de</th><th>Le moins cher chez</th><th>Marchands</th><th>Relevé le</th></tr>
+<tr><th>Modèle</th><th>À partir de</th><th>Le moins cher chez</th><th>Marchands avec prix du jour</th><th>Relevé le</th></tr>
 %(idx_rows)s
 </table>
 </div>
