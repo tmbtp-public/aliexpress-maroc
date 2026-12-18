@@ -12,8 +12,10 @@
    "stock": "Rupture",
    "seller": null,
    "price_note": "fourchette 9500-None",
-   "read_at": "2026-12-17 07:52",
-   "ok": true
+   "read_at": "2026-12-18 13:25",
+   "ok": true,
+   "stale": false,
+   "budget_skipped": false
   },
   {
    "merchant": "eZone",
@@ -24,10 +26,12 @@
    "currency": "MAD",
    "stock": "En stock",
    "seller": null,
-   "read_at": "2026-12-17 07:52",
-   "ok": true
+   "read_at": "2026-12-18 13:25",
+   "ok": true,
+   "stale": false,
+   "budget_skipped": false
   }
  ],
- "collected_at": "2026-12-17 07:52",
- "collected_date": "2026-12-17"
+ "collected_at": "2026-12-18 13:25",
+ "collected_date": "2026-12-18"
 }

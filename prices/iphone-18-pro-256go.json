@@ -13,8 +13,10 @@
    "stock": "En stock · livraison en 1 à 3 jours",
    "name": "iPhone 18 Pro",
    "ld_aggregate": "fourchette 15000-26000",
-   "read_at": "2026-12-17 07:51",
-   "ok": true
+   "read_at": "2026-12-18 13:24",
+   "ok": true,
+   "stale": false,
+   "budget_skipped": false
   },
   {
    "merchant": "eZone",
@@ -26,10 +28,12 @@
    "stock": "En stock",
    "seller": null,
    "price_before": 17799.0,
-   "read_at": "2026-12-17 07:51",
-   "ok": true
+   "read_at": "2026-12-18 13:24",
+   "ok": true,
+   "stale": false,
+   "budget_skipped": false
   }
  ],
- "collected_at": "2026-12-17 07:51",
- "collected_date": "2026-12-17"
+ "collected_at": "2026-12-18 13:24",
+ "collected_date": "2026-12-18"
 }

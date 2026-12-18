@@ -12,10 +12,12 @@
    "stock": "En stock",
    "seller": null,
    "price_before": 11890.0,
-   "read_at": "2026-12-17 07:54",
-   "ok": true
+   "read_at": "2026-12-18 13:26",
+   "ok": true,
+   "stale": false,
+   "budget_skipped": false
   }
  ],
- "collected_at": "2026-12-17 07:54",
- "collected_date": "2026-12-17"
+ "collected_at": "2026-12-18 13:26",
+ "collected_date": "2026-12-18"
 }

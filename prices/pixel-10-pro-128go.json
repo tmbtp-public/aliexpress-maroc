@@ -11,10 +11,12 @@
    "currency": "MAD",
    "stock": "En stock",
    "seller": null,
-   "read_at": "2026-12-17 07:55",
-   "ok": true
+   "read_at": "2026-12-18 13:27",
+   "ok": true,
+   "stale": false,
+   "budget_skipped": false
   }
  ],
- "collected_at": "2026-12-17 07:55",
- "collected_date": "2026-12-17"
+ "collected_at": "2026-12-18 13:27",
+ "collected_date": "2026-12-18"
 }
