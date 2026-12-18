@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Pages comparateur telephones, generees depuis les instantanes de /tmp/site/prices."""
-import datetime, zoneinfo, glob, json, os
+import datetime, zoneinfo, glob, json, os, re
 
 P6 = []
 
@@ -32,6 +32,39 @@ def fr_num(v):
         out = '\u00a0' + ent[-3:] + out
         ent = ent[:-3]
     return ent + out + (',' + dec if dec else '')
+
+
+def stock_state(value):
+    """Classify only explicit stock language; unknown states never imply availability."""
+    text = re.sub(r'\s+', ' ', str(value or '')).strip().casefold()
+    compact = re.sub(r'[^a-z0-9]', '', text)
+    if any(marker in text for marker in ('rupture', 'indisponible', 'non disponible', 'unavailable', 'not available', 'out of stock')) or 'outofstock' in compact:
+        return 'out'
+    if 'backorder' in compact or 'back order' in text or 'sur commande' in text:
+        return 'order'
+    if any(marker in text for marker in ('en stock', 'in stock', 'available')) or 'instock' in compact or 'disponible' in text:
+        return 'in'
+    return 'unknown'
+
+
+def availability_note(offers, missing):
+    if missing:
+        names = ', '.join(missing)
+        return ('<p>Aucun prix n’a été relevé chez %s pour ce modèle; cela ne permet pas de conclure sur son stock. '
+                'Aucun modèle de remplacement n’est utilisé.</p>' % names)
+
+    states = [(o.get('merchant', 'Marchand'), stock_state(o.get('stock'))) for o in offers]
+    if states and all(state == 'in' for _, state in states):
+        return '<p>Les fiches signalaient le modèle exact en stock au moment du relevé indiqué dans chaque ligne.</p>'
+    if states and all(state == 'out' for _, state in states):
+        return ('<p>Les fiches signalaient le modèle exact en rupture de stock au moment du relevé indiqué dans chaque ligne. '
+                'Un prix affiché ne garantit pas la disponibilité.</p>')
+
+    labels = {'in': 'en stock', 'out': 'en rupture de stock', 'order': 'sur commande, stock immédiat non confirmé',
+              'unknown': 'stock non confirmé'}
+    details = '; '.join('%s : %s' % (merchant, labels[state]) for merchant, state in states)
+    return ('<p>Disponibilité indiquée par chaque fiche au moment du relevé : %s. '
+            'Un prix affiché ne garantit pas la disponibilité.</p>' % details)
 
 
 PRICES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prices')
@@ -162,11 +195,7 @@ def product_page(d):
                     "l'origine.</p>" % ', '.join(tls_dropped))
     rows = '\n'.join(row(o) for o in display_offers)
 
-    if missing:
-        absent = ('<p>%s ne figure pas dans le tableau : ce marchand n\'avait pas ce modèle exact au moment du relevé. '
-                  'Aucun autre téléphone n\'est mis à sa place.</p>' % ' et '.join(missing))
-    else:
-        absent = '<p>Les deux marchands avaient le modèle exact en stock au moment du relevé.</p>'
+    absent = availability_note(offers, missing)
 
     stale_names = sorted({o['merchant'] for o in display_offers if not is_fresh(o)})
     if stale_names and not missing:
@@ -225,8 +254,6 @@ def product_page(d):
 
 <p class="small mut">Une erreur dans un prix ? <a href="/affiliation.html">Écrivez-nous</a> avec le modèle et l'heure du relevé : la ligne est vérifiée et corrigée, ou retirée. Retour à la <a href="/comparateur-telephones.html">liste des modèles comparés</a>.</p>
 """ % dict(date_fr=date_fr, hour_fr=hour_fr, rows=rows,
-           absent_short=('Les deux marchands avaient le modèle exact en stock.' if not missing else
-                         'Marchand(s) absent(s) du tableau : %s.' % ', '.join(missing)),
            absent=absent,
            cheap_price=fr_num(cheap['price']), cheap_m=cheap['merchant'],
            dear_price=fr_num(dear['price']), dear_m=dear['merchant'],
