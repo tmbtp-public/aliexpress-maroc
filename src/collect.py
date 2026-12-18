@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Collecte les prix d'un produit chez les marchands autorises (robots.txt OK).
 Une requete par URL, une fois par jour. Ecrit un instantane JSON date."""
-import json, os, re, ssl, sys, time, datetime, zoneinfo, urllib.request, urllib.error, html as H
+import glob, json, os, re, ssl, sys, time, datetime, zoneinfo, urllib.request, urllib.error, html as H
 
 UA = {'User-Agent': 'TMBTP-PriceBot/1.0 (+https://aliexpress.tmbtpstudio.com/contact.html)'}
 CTX = ssl.create_default_context()  # verification TLS active : pas de desactivation, jamais
@@ -468,20 +468,28 @@ class TLSError(Exception):
 _CACHE = {}
 
 
-def fetch(url):
+REQUEST_TIMEOUT_SECONDS = 40.0
+MERCHANT_BUDGET_SECONDS = 300.0
+
+
+def fetch(url, timeout=REQUEST_TIMEOUT_SECONDS):
     if url in _CACHE:
         return _CACHE[url]
     try:
-        r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40, context=CTX)
+        r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=max(0.1, timeout), context=CTX)
     except ssl.SSLCertVerificationError as e:
         raise TLSError('certificat TLS non verifiable: %s' % e.verify_message)
     except urllib.error.URLError as e:
         if isinstance(getattr(e, 'reason', None), ssl.SSLCertVerificationError):
             raise TLSError('certificat TLS non verifiable: %s' % e.reason.verify_message)
         raise
-    out = (r.status, r.read().decode('utf-8', 'replace'))
+    try:
+        out = (r.status, r.read().decode('utf-8', 'replace'))
+    finally:
+        r.close()
     _CACHE[url] = out
     return out
+
 
 
 def ld_nodes(html):
@@ -573,24 +581,81 @@ def parse_aymen_variant(html, variant):
     return res
 
 
-def collect(sku_key):
+def load_previous_snapshot(sku_key):
+    path = os.path.join(SNAP, sku_key + '.json')
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def keep_last_known(rec, previous, reason, budget_skipped=False):
+    now = datetime.datetime.now(TZ).strftime('%Y-%m-%d %H:%M')
+    if previous and previous.get('ok') and previous.get('price') is not None:
+        kept = dict(previous)
+        kept.update({'ok': True, 'stale': True, 'stale_since': previous.get('stale_since') or now,
+                     'stale_reason': reason, 'last_error': rec.get('error'),
+                     'budget_skipped': bool(budget_skipped)})
+        if budget_skipped:
+            kept['last_skipped_at'] = now
+        else:
+            kept['last_attempt_at'] = now
+        return kept
+    rec['ok'] = False
+    rec['stale'] = False
+    rec['budget_skipped'] = bool(budget_skipped)
+    rec['stale_reason'] = reason
+    if budget_skipped:
+        rec['last_skipped_at'] = now
+    elif not rec.get('read_at'):
+        rec['read_at'] = now
+    return rec
+
+
+
+def collect(sku_key, merchant_stats, previous_snapshot):
     sku = SKUS[sku_key]
     out = {'sku': sku_key, 'label': sku['label'], 'offers': []}
+    previous_offers = {
+        (o.get('merchant'), o.get('url')): o
+        for o in (previous_snapshot or {}).get('offers', [])
+    }
     for o in sku['offers']:
-        rec = {'merchant': o['merchant'], 'url': o['url']}
+        merchant = o['merchant']
+        stats = merchant_stats[merchant]
+        stats['seen_skus'].add(sku_key)
+        rec = {'merchant': merchant, 'url': o['url']}
+        old = previous_offers.get((merchant, o['url']))
+        if stats['started_at'] is None:
+            stats['started_at'] = time.monotonic()
+        elapsed = time.monotonic() - stats['started_at']
+        remaining = MERCHANT_BUDGET_SECONDS - elapsed
+        if stats['budget_hit'] or remaining <= 0:
+            if not stats['budget_hit']:
+                stats['budget_hit'] = True
+                stats['finished_at'] = time.monotonic()
+            stats['skipped_skus'].add(sku_key)
+            rec = keep_last_known(rec, old, 'budget marchand épuisé', budget_skipped=True)
+            out['offers'].append(rec)
+            continue
+
+        stats['attempted_skus'].add(sku_key)
+        stats['requests'] += 1
         try:
-            st, html = fetch(o['url'])
+            st, html = fetch(o['url'], timeout=min(REQUEST_TIMEOUT_SECONDS, remaining))
             rec['http'] = st
             if o['rule'] == 'jsonld':
                 rec.update(parse_jsonld(html))
-                if o['merchant'] == 'Jumia':
-                    mw = re.search(r'-lthr -fs16 -pvxs -ubpt">([\d\s.,]+)\s*Dhs', html)
-                    if mw:
-                        rec['price_before'] = clean_price(mw.group(1))
             else:
                 rec.update(parse_aymen_variant(html, o['variant']))
             rec['read_at'] = datetime.datetime.now(TZ).strftime('%Y-%m-%d %H:%M')
             rec['ok'] = rec.get('price') is not None
+            if rec['ok']:
+                rec['stale'] = False
+                rec['budget_skipped'] = False
+            else:
+                rec['error'] = 'prix non trouvé dans la fiche'
         except TLSError as e:
             rec['ok'] = False
             rec['dropped'] = 'tls'
@@ -600,44 +665,101 @@ def collect(sku_key):
             rec['ok'] = False
             rec['error'] = str(e)[:200]
             rec['read_at'] = datetime.datetime.now(TZ).strftime('%Y-%m-%d %H:%M')
+
+        if not rec.get('ok'):
+            stats['failed_skus'].add(sku_key)
+            rec = keep_last_known(rec, old, rec.get('error') or 'lecture échouée')
         out['offers'].append(rec)
-        time.sleep(2)
+
+        elapsed = time.monotonic() - stats['started_at']
+        remaining = MERCHANT_BUDGET_SECONDS - elapsed
+        if remaining > 0:
+            time.sleep(min(2, remaining))
+            stats['finished_at'] = time.monotonic()
+        elif len(stats['attempted_skus']) < len(stats['expected_skus']):
+            stats['budget_hit'] = True
+            stats['finished_at'] = time.monotonic()
+        else:
+            stats['finished_at'] = time.monotonic()
+
     out['collected_at'] = datetime.datetime.now(TZ).strftime('%Y-%m-%d %H:%M')
     out['collected_date'] = datetime.datetime.now(TZ).strftime('%Y-%m-%d')
     return out
 
 
 def already_collected_today(key):
-    """Garde-fou: une seule lecture par fiche produit et par jour."""
-    path = os.path.join(SNAP, key + '.json')
-    if not os.path.exists(path):
-        return None
-    try:
-        prev = json.load(open(path, encoding='utf-8'))
-    except Exception:
-        return None
+    prev = load_previous_snapshot(key)
     today = datetime.datetime.now(TZ).strftime('%Y-%m-%d')
-    return prev if prev.get('collected_date') == today else None
+    return prev if prev and prev.get('collected_date') == today else None
+
+
+def was_skipped_yesterday(merchant, today):
+    yesterday = (datetime.date.fromisoformat(today) - datetime.timedelta(days=1)).isoformat()
+    for path in glob.glob(os.path.join(SNAP, '*.json')):
+        try:
+            with open(path, encoding='utf-8') as f:
+                data = json.load(f)
+        except (OSError, ValueError):
+            continue
+        if data.get('collected_date') == yesterday and any(
+                o.get('merchant') == merchant and o.get('budget_skipped') for o in data.get('offers', [])):
+            return True
+    return False
+
+
+def build_merchant_stats(keys=None):
+    expected = {}
+    selected = set(keys) if keys is not None else set(SKUS)
+    for key, sku in SKUS.items():
+        if key not in selected:
+            continue
+        for offer in sku['offers']:
+            expected.setdefault(offer['merchant'], set()).add(key)
+    return {merchant: {'expected_skus': skus, 'seen_skus': set(), 'attempted_skus': set(),
+                       'skipped_skus': set(), 'failed_skus': set(), 'requests': 0,
+                       'started_at': None, 'finished_at': None, 'budget_hit': False}
+            for merchant, skus in expected.items()}
+
+
+def print_merchant_summary(stats, today):
+    for merchant, item in sorted(stats.items()):
+        finish = item['finished_at']
+        elapsed = max(0.0, finish - item['started_at']) if finish is not None and item['started_at'] is not None else 0.0
+        attempted, total, skipped = len(item['attempted_skus']), len(item['expected_skus']), len(item['skipped_skus'])
+        status = 'oui (%d restant(s))' % skipped if skipped else 'non'
+        line = 'MARCHAND %s: %d/%d SKU tentés, %.1fs, ignoré=%s, échecs=%d' % (
+            merchant, attempted, total, elapsed, status, len(item['failed_skus']))
+        if skipped and was_skipped_yesterday(merchant, today):
+            line += ' - IGNORÉ DEUX JOURS DE SUITE'
+        print(line)
+
+
+
+
+
+
 
 
 if __name__ == '__main__':
     os.makedirs(SNAP, exist_ok=True)
     force = '--force' in sys.argv
     keys = [a for a in sys.argv[1:] if not a.startswith('--')] or list(SKUS)
+    merchant_stats = build_merchant_stats(keys)
     for k in keys:
-        prev = already_collected_today(k)
-        if prev and not force:
-            print('SKIP %s: deja releve aujourd hui (%s), une seule lecture par jour. --force pour refaire.'
-                  % (k, prev.get('collected_at')))
+        prev = load_previous_snapshot(k)
+        today = datetime.datetime.now(TZ).strftime('%Y-%m-%d')
+        today_snapshot = already_collected_today(k)
+        if today_snapshot and not force:
+            print('SKIP %s: already recorded today (%s); use --force only for an intentional repeat.' %
+                  (k, today_snapshot.get('collected_at')))
             continue
-        if prev and force:
-            print('FORCE %s: releve deja fait aujourd hui a %s, nouvelle lecture demandee explicitement.'
-                  % (k, prev.get('collected_at')))
-        data = collect(k)
+        if today_snapshot and force:
+            print('FORCE %s: explicitly repeating the reading made at %s.' % (k, today_snapshot.get('collected_at')))
+        data = collect(k, merchant_stats, prev)
         with open(os.path.join(SNAP, k + '.json'), 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
         hist = os.path.join(SNAP, 'history', k)
         os.makedirs(hist, exist_ok=True)
         with open(os.path.join(hist, data['collected_date'] + '.json'), 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
-        print(json.dumps(data, ensure_ascii=False, indent=1))
+    print_merchant_summary(merchant_stats, datetime.datetime.now(TZ).strftime('%Y-%m-%d'))
