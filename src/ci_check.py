@@ -1,9 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Verifications du workflow GitHub Actions (aucune dependance hors stdlib).
-
-  python3 ci_check.py fresh <dossier prices>   -> au moins un instantane date d'aujourd'hui
-  python3 ci_check.py live  <YYYY-MM-DD>       -> le site publie bien un instantane de cette date
-"""
+"""Checks actual offer dates locally and confirms a current date reached the public index."""
 import datetime, glob, json, os, sys, urllib.request, zoneinfo
 
 TZ = zoneinfo.ZoneInfo('Africa/Casablanca')
@@ -13,38 +9,28 @@ UA = {'User-Agent': 'TMBTP-PriceBot/1.0 (+https://aliexpress.tmbtpstudio.com/con
 
 def fresh(folder):
     today = datetime.datetime.now(TZ).strftime('%Y-%m-%d')
-    snaps = []
-    for f in sorted(glob.glob(os.path.join(folder, '*.json'))):
+    fresh_rows = 0
+    for path in sorted(glob.glob(os.path.join(folder, '*.json'))):
         try:
-            d = json.load(open(f, encoding='utf-8'))
+            with open(path, encoding='utf-8') as f:
+                data = json.load(f)
         except Exception as e:
-            print('illisible', f, e)
+            print('illisible', path, e)
             continue
-        snaps.append((d.get('label'), d.get('collected_date'), [o.get('merchant') for o in d.get('offers', []) if o.get('ok')]))
-    for label, date, merchants in snaps:
-        print('%-32s %s  %s' % (label, date, ', '.join(merchants)))
-    todays = [s for s in snaps if s[1] == today]
-    print('instantanes du jour (%s) : %d / %d' % (today, len(todays), len(snaps)))
-    if not todays:
-        print('ECHEC: aucun instantane date d aujourd hui')
-        return 1
-    if not any(s[2] for s in todays):
-        print('ECHEC: aucun prix lu aujourd hui')
+        offers = [o for o in data.get('offers', []) if o.get('ok') and o.get('price') is not None
+                  and not o.get('stale') and (o.get('read_at') or '').split()[:1] == [today]]
+        fresh_rows += len(offers)
+        print('%-32s snapshot=%s  prix du jour=%d' %
+              (data.get('label', ''), data.get('collected_date'), len(offers)))
+    print('prix effectivement relevés aujourd’hui (%s) : %d' % (today, fresh_rows))
+    if fresh_rows == 0:
+        print('ECHEC: aucun prix effectivement relevé aujourd’hui')
         return 1
     return 0
 
 
+
 def live(day):
-    url = BASE + '/prices/iphone-18-pro-256go.json'
-    try:
-        d = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30).read().decode('utf-8'))
-    except Exception as e:
-        print('ECHEC: %s injoignable (%s)' % (url, e))
-        return 1
-    print('%s -> collected_date=%s' % (url, d.get('collected_date')))
-    if d.get('collected_date') != day:
-        print('ECHEC: le site publie encore le releve du %s (attendu %s)' % (d.get('collected_date'), day))
-        return 1
     page = BASE + '/comparateur-telephones.html'
     try:
         html = urllib.request.urlopen(urllib.request.Request(page, headers=UA), timeout=30).read().decode('utf-8', 'replace')
@@ -52,7 +38,17 @@ def live(day):
         print('ECHEC: %s injoignable (%s)' % (page, e))
         return 1
     print('%s -> %d octets' % (page, len(html)))
+    d = datetime.date.fromisoformat(day)
+    month_names = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août',
+                   'septembre', 'octobre', 'novembre', 'décembre']
+    label = '%d %s %d' % (d.day, month_names[d.month - 1], d.year)
+    row_count = html.count(label)
+    if row_count == 0:
+        print('ECHEC: aucune ligne de prix du jour (%s) visible sur l’index' % label)
+        return 1
+    print('lignes de l’index datées du jour: %d (%s)' % (row_count, label))
     return 0
+
 
 
 if __name__ == '__main__':
