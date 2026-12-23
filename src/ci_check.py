@@ -25,6 +25,23 @@ def fresh(folder):
     print('prix effectivement relevés aujourd’hui (%s) : %d' % (today, fresh_rows))
     if fresh_rows == 0:
         print('ECHEC: aucun prix effectivement relevé aujourd’hui')
+        # Nommer la cause : sans cela le journal dit « zéro prix » et rien de plus.
+        reasons = {}
+        for path in sorted(glob.glob(os.path.join(folder, '*.json'))):
+            try:
+                with open(path, encoding='utf-8') as f:
+                    data = json.load(f)
+            except Exception:
+                continue
+            for o in data.get('offers', []):
+                if o.get('ok'):
+                    continue
+                reason = (o.get('error') or 'lecture échouée').strip()
+                reasons[reason] = reasons.get(reason, 0) + 1
+        for reason, count in sorted(reasons.items(), key=lambda kv: -kv[1])[:5]:
+            print('  cause (%d fiches) : %s' % (count, reason[:180]))
+        if not reasons:
+            print('  cause : aucun instantané écrit — la collecte n’a pas démarré')
         return 1
     return 0
 

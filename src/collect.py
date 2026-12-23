@@ -742,6 +742,14 @@ def print_merchant_summary(stats, today):
 
 if __name__ == '__main__':
     os.makedirs(SNAP, exist_ok=True)
+    # Preflight reseau : un essai court par marchand avant la collecte. Sans lui, des
+    # delais depasses consomment le budget des marchands et le job echoue en disant
+    # seulement « aucun prix releve », sans nommer la cause.
+    if '--no-preflight' not in sys.argv:
+        import preflight
+        rc = preflight.main()
+        if rc != 0:
+            sys.exit(rc)
     force = '--force' in sys.argv
     keys = [a for a in sys.argv[1:] if not a.startswith('--')] or list(SKUS)
     merchant_stats = build_merchant_stats(keys)
