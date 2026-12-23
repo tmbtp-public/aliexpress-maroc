@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: price-collect
@@ -76,3 +77,30 @@ jobs:
           done
           echo "ECHEC: le site ne publie pas le releve du jour apres 4 minutes"
           exit 1
+
+      - name: Signaler l'echec dans une issue
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const label = 'prix';
+            const url = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const open = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: label});
+            if (open.data.length) {
+              await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: open.data[0].number, body: `Nouvel echec du releve. Run : ${url}`});
+            } else {
+              await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, labels: [label],
+                title: `Releve des prix en echec - ${new Date().toISOString().slice(0,10)}`,
+                body: `Le releve automatique a echoue : le flux de prix n'a pas ete mis a jour. Les pages gardent les prix de la veille, dates, et un bandeau previent le lecteur au-dela de deux jours.\n\nRun : ${url}`});
+            }
+
+      - name: Clore l'issue quand le releve repasse
+        if: success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const open = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'prix'});
+            for (const i of open.data) {
+              await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: i.number, body: 'Releve repasse au vert.'});
+              await github.rest.issues.update({owner: context.repo.owner, repo: context.repo.repo, issue_number: i.number, state: 'closed'});
+            }

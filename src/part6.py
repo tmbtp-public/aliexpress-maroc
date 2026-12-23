@@ -231,7 +231,7 @@ def product_page(d):
     body = """
 <p>Les prix viennent directement des fiches des marchands. Chaque ligne indique sa date et son heure réelles. Les prix non revérifiés restent marqués comme anciens.</p>
 
-<div class="note"><p><b>Dernier relevé du site : %(date_fr)s.</b> La date de chaque prix est indiquée dans sa propre ligne.</p></div>
+<div class="note"><p><b>Dernier relevé du site : <time datetime="%(date_iso)s">%(date_fr)s</time>.</b> La date de chaque prix est indiquée dans sa propre ligne.</p></div>
 
 <h2>Prix connus</h2>
 <div style="overflow-x:auto">
@@ -253,7 +253,7 @@ def product_page(d):
 <p>Un comparateur ne vaut que si les prix sont lisibles de façon automatique et si la boutique laisse un robot identifié lire ses fiches. Au Maroc, cette combinaison est rare : les grandes enseignes électroniques soit interdisent la lecture, soit la bloquent techniquement, et la plupart des petites boutiques ne publient pas de données de prix structurées. Les marchands de cette page sont ceux qui remplissent les deux conditions aujourd'hui. La liste est révisée à chaque cycle : une boutique qui bloque est retirée le jour même.</p>
 
 <p class="small mut">Une erreur dans un prix ? <a href="/affiliation.html">Écrivez-nous</a> avec le modèle et l'heure du relevé : la ligne est vérifiée et corrigée, ou retirée. Retour à la <a href="/comparateur-telephones.html">liste des modèles comparés</a>.</p>
-""" % dict(date_fr=date_fr, hour_fr=hour_fr, rows=rows,
+""" % dict(date_iso=collected[0], date_fr=date_fr, hour_fr=hour_fr, rows=rows,
            absent=absent,
            cheap_price=fr_num(cheap['price']), cheap_m=cheap['merchant'],
            dear_price=fr_num(dear['price']), dear_m=dear['merchant'],
