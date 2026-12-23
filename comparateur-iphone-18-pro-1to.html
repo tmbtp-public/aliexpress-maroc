@@ -12,7 +12,7 @@
 
 <p>Les prix viennent directement des fiches des marchands. Chaque ligne indique sa date et son heure réelles. Les prix non revérifiés restent marqués comme anciens.</p>
 
-<div class="note"><p><b>Dernier relevé du site : 23 décembre 2026.</b> La date de chaque prix est indiquée dans sa propre ligne.</p></div>
+<div class="note"><p><b>Dernier relevé du site : <time datetime="2026-12-23">23 décembre 2026</time>.</b> La date de chaque prix est indiquée dans sa propre ligne.</p></div>
 
 <h2>Prix connus</h2>
 <div style="overflow-x:auto">
@@ -68,4 +68,14 @@
 
 </main>
 <footer><div class="w"><p>TMBTP Guides, AliExpress au Maroc. Guides écrits pour les acheteurs au Maroc. <a href="/affiliation.html">Transparence et contact</a>.</p></div></footer>
+<script>
+(function(){var t=document.querySelector('time[datetime]');if(!t)return;
+var d=new Date(t.getAttribute('datetime')+'T12:00:00');
+var days=Math.floor((Date.now()-d.getTime())/864e5);
+if(days>2){var b=document.createElement('div');
+b.setAttribute('role','alert');
+b.setAttribute('style','background:#fde68a;border-bottom:1px solid #d97706;padding:10px 20px;font:14px/1.5 system-ui,-apple-system,sans-serif;color:#7c2d12');
+b.textContent='Attention : les prix affiches sur cette page datent de '+days+' jours. Le releve automatique ne tourne plus. Verifiez le prix sur la fiche du marchand avant de commander.';
+document.body.insertBefore(b,document.body.firstChild);}})();
+</script>
 </body></html>
