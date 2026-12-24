@@ -44,6 +44,6 @@ P5.append(dict(slug="comparateur-ecouteurs",
 <p>Quand le flux AliExpress sera actif et qu'un second marchand autorisera la lecture automatique de ses fiches, cette page pourra afficher un vrai face-à-face sur les modèles présents chez les deux, avec la date du flux en haut de tableau. Jumia restera la partie manuelle, clairement signalée.</p>
 
 <h2>Liens et indépendance</h2>
-<p>Cette page ne contient aujourd'hui aucun lien d'affiliation : aucun programme n'est encore actif. Quand ils le seront, les liens seront signalés, et le prix affiché restera celui du magasin, sans commission ajoutée. La méthode complète est décrite sur la page <a href="/affiliation.html">transparence et contact</a>.</p>
+<p>Cette page ne contient pas de lien d'affiliation : les prix AliExpress y sont cités sans lien sortant rémunéré. Les pages où un lien affilié apparaît le signalent explicitement. Quand ils le seront, les liens seront signalés, et le prix affiché restera celui du magasin, sans commission ajoutée. La méthode complète est décrite sur la page <a href="/affiliation.html">transparence et contact</a>.</p>
 <p>Pour choisir un modèle plutôt qu'un autre, la page <a href="/ecouteurs-sans-fil-aliexpress.html">écouteurs sans fil</a> détaille les critères, et la page <a href="/verifier-vendeur-aliexpress.html">vérifier un vendeur</a> explique comment écarter une annonce douteuse.</p>
 """))

@@ -2,6 +2,7 @@
 P3B = []
 
 P3B.append(dict(slug="outils-bricolage-aliexpress",
+ aff=("Voir l'outillage à main sur AliExpress", 'https://www.aliexpress.com/w/wholesale-hand-tools.html', 'g-outils'),
  title="Outils et bricolage sur AliExpress : choisir sans se tromper",
  desc="Outils électroportatifs et à main sur AliExpress pour le Maroc : batteries vendues séparément, couple réel, qualité de l'acier et points à vérifier.",
  h1="Outils et bricolage : les pièges à connaître",
@@ -63,6 +64,7 @@ P3B.append(dict(slug="outils-bricolage-aliexpress",
 """))
 
 P3B.append(dict(slug="maison-deco-aliexpress",
+ aff=('Voir la maison et la déco sur AliExpress', 'https://www.aliexpress.com/w/wholesale-home-decor.html', 'g-maison'),
  title="Décoration et maison sur AliExpress : mesurer avant de commander",
  desc="Décoration intérieure sur AliExpress pour le Maroc : dimensions réelles, textiles, luminaires en 220 V, fixation murale et erreurs à éviter.",
  h1="Décoration et maison : l'erreur est presque toujours la taille",
@@ -128,6 +130,7 @@ P3B.append(dict(slug="maison-deco-aliexpress",
 """))
 
 P3B.append(dict(slug="sport-fitness-aliexpress",
+ aff=('Voir le petit matériel de sport sur AliExpress', 'https://www.aliexpress.com/w/wholesale-fitness-equipment.html', 'g-sport'),
  title="Sport et fitness sur AliExpress : matériel utile et pièges",
  desc="Élastiques, tapis, haltères et accessoires de sport sur AliExpress pour le Maroc : résistances réelles, sécurité, poids de transport et choix par budget.",
  h1="Sport et fitness : le matériel qui sert vraiment",

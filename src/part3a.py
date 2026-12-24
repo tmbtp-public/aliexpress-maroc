@@ -2,6 +2,7 @@
 P3A = []
 
 P3A.append(dict(slug="ecouteurs-sans-fil-aliexpress",
+ aff=('Voir les écouteurs sans fil sur AliExpress', 'https://www.aliexpress.com/w/wholesale-wireless-earbuds.html', 'g-ecouteurs'),
  title="Écouteurs sans fil sur AliExpress : comment choisir",
  desc="Choisir des écouteurs Bluetooth sur AliExpress depuis le Maroc : autonomie réelle, Bluetooth, contrefaçons de marques connues et points à vérifier avant d'acheter.",
  h1="Écouteurs sans fil : ce qui compte vraiment",
@@ -67,6 +68,7 @@ P3A.append(dict(slug="ecouteurs-sans-fil-aliexpress",
 """))
 
 P3A.append(dict(slug="accessoires-telephone-aliexpress",
+ aff=('Voir les accessoires téléphone sur AliExpress', 'https://www.aliexpress.com/w/wholesale-phone-accessories.html', 'g-accessoires'),
  title="Accessoires téléphone sur AliExpress : coques, verre, chargeurs",
  desc="Coques, verre trempé, chargeurs et câbles sur AliExpress pour le Maroc : compatibilité du modèle, prise européenne, sécurité électrique et pièges à éviter.",
  h1="Accessoires de téléphone : acheter sans se tromper",
@@ -131,6 +133,7 @@ P3A.append(dict(slug="accessoires-telephone-aliexpress",
 """))
 
 P3A.append(dict(slug="cuisine-aliexpress",
+ aff=('Voir la cuisine et le petit électroménager sur AliExpress', 'https://www.aliexpress.com/w/wholesale-kitchen-gadgets.html', 'g-cuisine'),
  title="Cuisine et ustensiles sur AliExpress : quoi acheter au Maroc",
  desc="Ustensiles et petit électroménager sur AliExpress pour le Maroc : tension 220 V, contact alimentaire, compatibilité gaz et induction, pièges à éviter.",
  h1="Cuisine et ustensiles : ce qui vaut l'achat",

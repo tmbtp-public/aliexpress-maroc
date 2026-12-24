@@ -14,7 +14,8 @@ os.makedirs(out, exist_ok=True)
 open(os.path.join(out, 'style.css'), 'w', encoding='utf-8').write(CSS)
 slugs = [p['slug'] for p in PAGES]
 for p in PAGES:
-    write(out, p['slug'], page(p['slug'], p['title'], p['desc'], p['h1'], p['body']))
+    body = p['body'] + (aff_block(*p['aff']) if p.get('aff') else '')
+    write(out, p['slug'], page(p['slug'], p['title'], p['desc'], p['h1'], body))
 # sitemap
 urls = []
 for s in slugs:

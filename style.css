@@ -35,3 +35,8 @@ footer a{color:var(--mut)}
 .toc{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:22px 0;font-size:15px}
 .toc b{display:block;margin-bottom:6px}
 .toc a{display:block;padding:3px 0}
+.aff{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--accent);padding:16px 18px;margin:26px 0;font-size:16px}
+.aff h2{font-size:20px;margin:0 0 8px}
+.aff .small{font-size:13px;color:var(--mut);margin:8px 0 0}
+.aff a.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:11px 16px;font-weight:600;text-decoration:none;margin:6px 0}
+

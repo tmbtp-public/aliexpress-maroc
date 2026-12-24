@@ -55,7 +55,28 @@ footer a{color:var(--mut)}
 .toc{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:22px 0;font-size:15px}
 .toc b{display:block;margin-bottom:6px}
 .toc a{display:block;padding:3px 0}
+.aff{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--accent);padding:16px 18px;margin:26px 0;font-size:16px}
+.aff h2{font-size:20px;margin:0 0 8px}
+.aff .small{font-size:13px;color:var(--mut);margin:8px 0 0}
+.aff a.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:11px 16px;font-weight:600;text-decoration:none;margin:6px 0}
+
 """
+
+
+def aff_block(cta, dest, subid="guides"):
+    from urllib.parse import quote
+    url = ("https://rzekl.com/g/1e8d114494a0ebaf6e2316525dc3e8/?ulp=%s&subid=%s"
+           % (quote(dest, safe=""), subid))
+    return ('<aside class="aff"><h2>Voir sur AliExpress</h2>'
+            '<p>Les pages produit d\'AliExpress changent de prix tous les jours et le choix dépend du vendeur : '
+            'le plus sûr est de partir de la recherche et de vérifier la fiche avant de commander.</p>'
+            '<p><a class="btn" href="' + url + '" rel="sponsored nofollow noopener" target="_blank">'
+            + cta + '</a></p>'
+            '<p class="small">Lien affilié : si vous achetez après avoir cliqué, AliExpress nous verse une commission. '
+            'Le prix que vous payez ne change pas, et aucun vendeur ne paie pour figurer dans nos guides. '
+            'Depuis le 1<sup>er</sup> juillet 2022, tout achat en ligne est taxé à l\'importation au Maroc, '
+            'quelle que soit la valeur du colis (<a href="/douane-aliexpress-maroc.html">le détail</a>).</p>'
+            '</aside>')
 
 def page(slug, title, desc, h1, body, extra_head=""):
     canon = SITE["base"] + ("/" if slug == "index" else "/" + slug + ".html")

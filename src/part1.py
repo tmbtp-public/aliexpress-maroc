@@ -2,6 +2,7 @@
 P1 = []
 
 P1.append(dict(slug="index",
+ aff=('Parcourir AliExpress', 'https://www.aliexpress.com/', 'g-accueil'),
  title="AliExpress au Maroc : douane, livraison et guides d'achat",
  desc="Guides pratiques pour acheter sur AliExpress depuis le Maroc : ce que la douane prélève depuis 2022, les délais réels, les moyens de paiement, comment vérifier un vendeur et éviter les mauvaises surprises.",
  h1="Acheter sur AliExpress depuis le Maroc, sans mauvaise surprise",
@@ -34,6 +35,7 @@ P1.append(dict(slug="index",
 """))
 
 P1.append(dict(slug="guide-aliexpress-maroc",
+ aff=('Parcourir AliExpress', 'https://www.aliexpress.com/', 'g-guide'),
  title="Le guide complet d'AliExpress au Maroc (2026)",
  desc="Commander sur AliExpress depuis le Maroc, étape par étape : compte, adresse, paiement, expédition, douane, suivi, litiges. Le guide à lire avant la première commande.",
  h1="Le guide complet d'AliExpress au Maroc",
