@@ -12,7 +12,7 @@
    "stock": "En stock",
    "seller": null,
    "price_note": "fourchette 10800-11500",
-   "read_at": "2026-12-23 09:19",
+   "read_at": "2026-12-24 08:00",
    "ok": true,
    "stale": false,
    "budget_skipped": false
@@ -26,12 +26,12 @@
    "currency": "MAD",
    "stock": "En stock",
    "seller": null,
-   "read_at": "2026-12-23 09:19",
+   "read_at": "2026-12-24 08:00",
    "ok": true,
    "stale": false,
    "budget_skipped": false
   }
  ],
- "collected_at": "2026-12-23 09:19",
- "collected_date": "2026-12-23"
+ "collected_at": "2026-12-24 08:00",
+ "collected_date": "2026-12-24"
 }
