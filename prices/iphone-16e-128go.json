@@ -11,7 +11,7 @@
    "currency": "MAD",
    "stock": "Rupture",
    "seller": null,
-   "read_at": "2026-12-24 07:59",
+   "read_at": "2026-12-25 08:00",
    "ok": true,
    "stale": false,
    "budget_skipped": false
@@ -25,12 +25,12 @@
    "currency": "MAD",
    "stock": "Rupture",
    "seller": null,
-   "read_at": "2026-12-24 07:59",
+   "read_at": "2026-12-25 08:00",
    "ok": true,
    "stale": false,
    "budget_skipped": false
   }
  ],
- "collected_at": "2026-12-24 07:59",
- "collected_date": "2026-12-24"
+ "collected_at": "2026-12-25 08:00",
+ "collected_date": "2026-12-25"
 }

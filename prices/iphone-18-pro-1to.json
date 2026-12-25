@@ -12,7 +12,7 @@
    "stock": "En stock",
    "seller": null,
    "price_note": "fourchette 15000-26000",
-   "read_at": "2026-12-24 08:00",
+   "read_at": "2026-12-25 08:00",
    "ok": true,
    "stale": false,
    "budget_skipped": false
@@ -27,12 +27,12 @@
    "stock": "https://schema.org/BackOrder",
    "seller": null,
    "price_before": 27399.0,
-   "read_at": "2026-12-24 08:00",
+   "read_at": "2026-12-25 08:00",
    "ok": true,
    "stale": false,
    "budget_skipped": false
   }
  ],
- "collected_at": "2026-12-24 08:00",
- "collected_date": "2026-12-24"
+ "collected_at": "2026-12-25 08:00",
+ "collected_date": "2026-12-25"
 }
