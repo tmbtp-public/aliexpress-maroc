@@ -12,8 +12,8 @@
    "price_displayed": 14200.0,
    "stock": "En stock · livraison en 1 à 3 jours",
    "name": "iPhone 17 Pro Max",
-   "ld_aggregate": "fourchette 13700-19700",
-   "read_at": "2027-01-01 15:38",
+   "ld_aggregate": "fourchette 14000-19700",
+   "read_at": "2027-01-02 14:16",
    "ok": true,
    "stale": false,
    "budget_skipped": false
@@ -28,12 +28,12 @@
    "stock": "En stock",
    "seller": null,
    "price_before": 16990.0,
-   "read_at": "2027-01-01 15:38",
+   "read_at": "2027-01-02 14:16",
    "ok": true,
    "stale": false,
    "budget_skipped": false
   }
  ],
- "collected_at": "2027-01-01 15:38",
- "collected_date": "2027-01-01"
+ "collected_at": "2027-01-02 14:16",
+ "collected_date": "2027-01-02"
 }

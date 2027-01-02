@@ -12,12 +12,12 @@
    "stock": "https://schema.org/BackOrder",
    "seller": null,
    "price_before": 36699.0,
-   "read_at": "2027-01-01 15:40",
+   "read_at": "2027-01-02 14:18",
    "ok": true,
    "stale": false,
    "budget_skipped": false
   }
  ],
- "collected_at": "2027-01-01 15:40",
- "collected_date": "2027-01-01"
+ "collected_at": "2027-01-02 14:18",
+ "collected_date": "2027-01-02"
 }
